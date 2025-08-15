@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navbar</title>
+    <link rel="stylesheet" href="navbar.css">
+</head>
+<body>
+
+    <!-- public/navbar.html -->
+    <nav>
+        <!-- Nav LHS -->
+        <div class="nav-left">
+            <a href="dashboard.html" class="brand">
+                <img src="images/earn_it.svg" alt="earn it logo" class="nav-logo">
+            </a>
+        </div>
+
+        <!-- Nav Center -->
+        <div class="nav-center">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="#!" id="tax-filings-link">File Taxes</a>
+            <a href="#!" id="tax-history-link">Filings History</a>
+            <a href="form-1.html" id="company">Company Form</a>
+            <a href="notifications.html">Notifications<span class="notifications-indicator" id="notification-count">0</span></a>
+<!--            <div class="language-flag">-->
+<!--                <img id="flag-icon" src="images/gb_flag.svg" alt="GB Flag">-->
+<!--            </div>-->
+        </div>
+
+        <!-- Nav RHS -->
+        <div class="nav-right">
+            <a href="login-user.html" id="login-button" class="login-button">Log In</a>
+            <a href="register-user.html" id="register-button" class="register-button">Register</a>
+            <a href="profileSettings.html" class="profile-button">Profile</a>
+        </div>
+
+    </nav>
+
+    <script src="dashboard.js" defer></script>
+    <script src="notifications.js"  defer></script>
+
+</body>

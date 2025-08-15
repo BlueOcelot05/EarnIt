@@ -1,0 +1,67 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 1.5em 0;
+    padding: 0 6%;
+}
+
+.income-form-container {
+    width: 80%;
+    margin: 50px auto;
+}
+
+.income-title {
+    text-align: start;
+    margin-left: 20px;
+}
+
+.incomeForm {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-part1, .form-part2, .form-part3 {
+    border: 0px solid #ccc;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.form-part1 h1, .form-part2 h1, .form-part3 h1 {
+    font-size: 20px;
+    margin-top: 0;
+}
+
+.input-div {
+    margin-bottom: 10px;
+}
+
+.input-div label {
+    display: block;
+}
+
+.input-div input[type="number"] {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.income-button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    background-color: #4CAF50;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.income-button:hover {
+    background-color: #45a049;
+}
+
+/* Responsive styling */
+@media only screen and (max-width: 600px) {
+    .income-form-container {
+        width: 90%;
+    }
+}

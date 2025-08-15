@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign-Up Form</title>
+
+    <link rel="stylesheet" href="forms.css">
+    <link rel="stylesheet" href="sign-up-form.css">
+    <link rel="stylesheet" href="navbar.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body.hidden {
+            visibility: hidden;
+        }
+    </style>
+    <script src="authCheck.js" defer></script>
+    <script src="navbar.js" defer></script>
+</head>
+
+<body class="hidden">
+<div id="navbar-placeholder"></div>
+<div class="main-cont">
+    <div class="profile-cont">
+        <h1>Provide further details to access dashboard, file and track taxes</h1>
+
+        <form id="detailsForm">
+            <div class="input-details">
+                <div class="input-row">
+                    <div class="btn flex-1">
+                        <label for="postcode">Postcode</label>
+                        <input type="text" id="postcode" name="postCode" placeholder="Enter postcode">
+                    </div>
+                    <div class="btn flex-3">
+                        <label for="city">City</label>
+                        <input type="text" id="city" name="city" placeholder="Enter city">
+                    </div>
+                </div>
+
+                <div class="input-row">
+                    <div class="btn flex-3">
+                        <label for="street-name">Street name</label>
+                        <input type="text" id="street-name" name="address" placeholder="Enter street name">
+                    </div>
+                    <div class="btn flex-1">
+                        <label for="house-number">House number</label>
+                        <input type="text" id="house-number" name="house_num" placeholder="Enter house number">
+                    </div>
+                    <div class="btn flex-1">
+                        <label for="suffix">Suffix</label>
+                        <input type="text" id="suffix" name="suffix" placeholder="Enter suffix">
+                    </div>
+                </div>
+
+                <div class="btn flex-1">
+                    <label for="phone-number">Phone number</label>
+                    <input type="text" id="phone-number" name="phoneNumber" placeholder="Enter phone number">
+                </div>
+
+                <div class="btn flex-1">
+                    <label for="bsn-number">BSN</label>
+                    <input type="number" id="bsn-number" name="bsn" placeholder="Enter BSN number">
+                </div>
+
+                <h4>To file and track taxes you must have a valid Self Employment Number (BTW). Provide a valid BTW number, or apply for BTW below.</h4>
+
+                <div class="btn flex-1">
+                    <label for="btw-number">BTW (Self employment number)</label>
+                    <input type="number" id="btw-number" name="btw" placeholder="Enter BTW number" oninput="toggleButtons()">
+                </div>
+
+                <div class="button-container">
+                    <button type="button" class="btn-left" id="saveDetailsButton" onclick="saveDetails()">Save details</button>
+                    <button type="button" class="btn-right" id="saveAndApplyForBTWButton" onclick="saveAndApplyForBTW()">Save & Apply for BTW</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+
+    /**
+     * animations and blocking buttons that cannot be pressed
+     */
+    document.addEventListener('DOMContentLoaded', () => {
+        toggleButtons();
+        addInputListeners();
+    });
+
+    function addInputListeners() {
+        const inputs = document.querySelectorAll('#detailsForm input');
+        inputs.forEach(input => {
+            input.addEventListener('input', toggleButtons);
+        });
+    }
+
+    function toggleButtons() {
+        const postCode = document.getElementById('postcode').value.trim();
+        const city = document.getElementById('city').value.trim();
+        const address = document.getElementById('street-name').value.trim();
+        const houseNum = document.getElementById('house-number').value.trim();
+        const suffix = document.getElementById('suffix').value.trim();
+        const phoneNumber = document.getElementById('phone-number').value.trim();
+        const bsn = document.getElementById('bsn-number').value.trim();
+        const btw = document.getElementById('btw-number').value.trim();
+
+        const allFieldsFilled = postCode && city && address && houseNum && suffix && phoneNumber && bsn;
+        const saveDetailsButton = document.getElementById('saveDetailsButton');
+        const saveAndApplyForBTWButton = document.getElementById('saveAndApplyForBTWButton');
+
+        if (allFieldsFilled) {
+            if (btw) {
+                saveDetailsButton.disabled = false;
+                saveDetailsButton.style.backgroundColor = 'black';
+                saveDetailsButton.style.color = 'white';
+
+                saveAndApplyForBTWButton.disabled = true;
+                saveAndApplyForBTWButton.style.backgroundColor = 'transparent';
+                saveAndApplyForBTWButton.style.color = 'black';
+            } else {
+                saveDetailsButton.disabled = true;
+                saveDetailsButton.style.backgroundColor = 'transparent';
+                saveDetailsButton.style.color = 'black';
+
+                saveAndApplyForBTWButton.disabled = false;
+                saveAndApplyForBTWButton.style.backgroundColor = 'black';
+                saveAndApplyForBTWButton.style.color = 'white';
+            }
+        } else {
+            saveDetailsButton.disabled = true;
+            saveDetailsButton.style.backgroundColor = 'transparent';
+            saveDetailsButton.style.color = 'black';
+
+            saveAndApplyForBTWButton.disabled = true;
+            saveAndApplyForBTWButton.style.backgroundColor = 'transparent';
+            saveAndApplyForBTWButton.style.color = 'black';
+        }
+    }
+
+    async function saveDetails() {
+        const postCode = document.getElementById('postcode').value;
+        const city = document.getElementById('city').value;
+        const address = document.getElementById('street-name').value;
+        const houseNum = document.getElementById('house-number').value;
+        const suffix = document.getElementById('suffix').value;
+        const phoneNumber = document.getElementById('phone-number').value;
+        const bsn = document.getElementById('bsn-number').value;
+        const btw = document.getElementById('btw-number').value;
+
+        const email = sessionStorage.getItem('logg');
+
+        try {
+            const response = await fetch('./api/registered/saveDetails', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded'
+                },
+                body: `email=${encodeURIComponent(email)}&bsn=${encodeURIComponent(bsn)}&btw=${encodeURIComponent(btw)}&address=${encodeURIComponent(address)}&postCode=${encodeURIComponent(postCode)}&phoneNumber=${encodeURIComponent(phoneNumber)}&house_num=${encodeURIComponent(houseNum)}&suffix=${encodeURIComponent(suffix)}&city=${encodeURIComponent(city)}`
+            });
+
+            if (response.ok) {
+                window.location.href = 'dashboard.html';
+            } else {
+                alert('Failed to save details');
+            }
+
+        } catch (error) {
+            console.error('Error:', error);
+            alert('An error occurred while saving details');
+        }
+    }
+
+    async function saveAndApplyForBTW() {
+        const postCode = document.getElementById('postcode').value;
+        const city = document.getElementById('city').value;
+        const address = document.getElementById('street-name').value;
+        const houseNum = document.getElementById('house-number').value;
+        const suffix = document.getElementById('suffix').value;
+        const phoneNumber = document.getElementById('phone-number').value;
+        const bsn = document.getElementById('bsn-number').value;
+        const email = sessionStorage.getItem('logg');
+
+        try {
+            const response = await fetch('./api/registered/saveAndApplyForBTW', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded'
+                },
+                body: `email=${encodeURIComponent(email)}&bsn=${encodeURIComponent(bsn)}&address=${encodeURIComponent(address)}&postCode=${encodeURIComponent(postCode)}&phoneNumber=${encodeURIComponent(phoneNumber)}&house_num=${encodeURIComponent(houseNum)}&suffix=${encodeURIComponent(suffix)}&city=${encodeURIComponent(city)}`
+            });
+
+            if (response.ok) {
+                window.location.href = 'form-1.html';
+            } else {
+                alert('Failed to save details');
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            alert('An error occurred while saving details');
+        }
+    }
+</script>
+</body>
+</html>

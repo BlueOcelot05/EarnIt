@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Final Page</title>
+    <script>
+        window.onload = function() {
+            let selections = JSON.parse(localStorage.getItem('selections'));
+            if (selections.option1) {
+                document.getElementById('option1Content').style.display = 'block';
+            }
+            if (selections.option2) {
+                document.getElementById('option2Content').style.display = 'block';
+            }
+            if (selections.option3) {
+                document.getElementById('option3Content').style.display = 'block';
+            }
+        };
+    </script>
+</head>
+<body>
+<h1>Final Page</h1>
+<div id="option1Content" style="display: none;">
+    <p>This is final content for Option 1.</p>
+</div>
+<div id="option2Content" style="display: none;">
+    <p>This is final content for Option 2.</p>
+</div>
+<div id="option3Content" style="display: none;">
+    <p>This is final content for Option 3.</p>
+</div>
+</body>
+</html>

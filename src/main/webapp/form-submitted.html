@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Submitted</title>
+    <link rel="stylesheet" href="form-final.css">
+    <link rel="stylesheet" href="navbar.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+    <script src="navbar.js" defer></script>
+</head>
+<body>
+<div id="navbar-placeholder"></div>
+
+<div class="container">
+    <div class="main-subcontainer">
+        <div class="top-subcontainer">
+            <h1>Congratulations! Your form has been submitted!</h1>
+            <h4>Once the form is approved by our staff you will receive a notification. <br>
+                This process can take up to 2 weeks.</h4>
+        </div>
+        <div class="bottom-subcontainer">
+            <div class="status-container" id="status-container-submitted">
+                <label for="form-status">Form Status</label>
+                <input type="text" id="form-status" value="Pending" readonly>
+            </div>
+            <div class="button-container">
+<!--                <button class="return-btn" id="download-btn" style="display: none;">Download PDF</button>-->
+                <button class="return-btn" id="return-btn" onclick="handleButtonClick()">Return to Dashboard</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // document.addEventListener("DOMContentLoaded", function () {
+    //     const email = sessionStorage.getItem('logg');
+    //     fetch(`./api/forms/formStatus?email=${email}`)
+    //         .then(response => response.json())
+    //         .then(data => {
+    //             if (data.isApproved) {
+    //                 document.getElementById('form-status').value = "Approved";
+    //                 const downloadBtn = document.getElementById('download-btn');
+    //                 downloadBtn.style.display = "block";
+    //                 downloadBtn.onclick = function () {
+    //                     fetch(data.pdfPath)
+    //                         .then(response => response.blob())
+    //                         .then(blob => {
+    //                             const url = window.URL.createObjectURL(blob);
+    //                             const a = document.createElement('a');
+    //                             a.style.display = 'none';
+    //                             a.href = url;
+    //                             a.download = `form_${email}.pdf`;
+    //                             document.body.appendChild(a);
+    //                             a.click();
+    //                             window.URL.revokeObjectURL(url);
+    //                         })
+    //                         .catch(error => {
+    //                             console.error('Error fetching the PDF:', error);
+    //                         });
+    //                 };
+    //
+    //                 const returnBtn = document.getElementById('return-btn');
+    //                 returnBtn.style.display = "none";
+    //             }
+    //         })
+    //         .catch(error => {
+    //             console.error('Error fetching the form status:', error);
+    //         });
+    // });
+
+    function handleButtonClick() {
+        if (document.getElementById('form-status').value === "Pending") {
+            window.location.href = 'dashboard.html';
+        }
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Staff View</title>
+  <link rel="stylesheet" href="forms.css">
+  <link rel="stylesheet" href="notifications.css">
+  <link rel="stylesheet" href="staff-view.css">
+  <link rel="stylesheet" href="navbar.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body.hidden {
+      visibility: hidden;
+    }
+  </style>
+  <script src="authCheck.js" defer></script>
+  <script src="navbar.js" defer></script>
+  <script src="staff-view.js" defer></script>
+
+</head>
+
+<body class="hidden">
+  <div id="navbar-placeholder"></div>
+  <div class="container">
+    <div class="content-wrapper">
+      <div class="search-holder">
+        <div class="search-container">
+          <label for="search-input">Search for user by ID or name</label>
+          <div class="search-field-container">
+            <input id="search-input" class="search-field" type="text" placeholder="Enter student name...">
+            <button class="search-btn" id="search-bttn">
+              <img src="images/search.svg" alt="Search icon" class="search-icon">
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="header-container">
+
+        <h1 class="notifications-h1">Review applications</h1>
+        <div id="filter-container">
+
+          <div class="dropdown drops">
+            <button class="dropbtn">Sort by: <span id="selected-sort">Ascending</span></button>
+            <div class="dropdown-content" id="sort-dropdown">
+              <a href="#" data-sort="Ascending">Ascending</a>
+              <a href="#" data-sort="Descending">Descending</a>
+            </div>
+          </div>
+          <div class="dropdown">
+            <button class="dropbtn">Filter by: <span id="selected-filter">Pending Review</span></button>
+            <div class="dropdown-content" id="filter-dropdown">
+              <a href="#" data-filter="Approved">Approved</a>
+              <a href="#" data-filter="Pending review">Pending Review</a>
+              <a href="#" data-filter="All">All</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <div id="accordion-container"></div>
+    </div>
+  </div>
+
+
+
+  <!-- Template of page 1 for Form Content -->
+  <template id="form-template-1">
+    <div class="main-cont">
+      <div class="profile-cont">
+
+        <!-- Progress bar. Needs refactoring cause this bitch hardocded rn -->
+        <div class="progress-text" id="progress-text-1">0% Complete</div>
+        <div class="progress-bar-container">
+          <div class="progress-bar" id="progress-bar-1"></div>
+        </div>
+
+        <h1>Details of the company</h1>
+        <form id="form-1">
+          <div class="input-details">
+            <div class="btn flex-1">
+              <label for="trade-name-1">Trade name. Please state the name under which your company is known.</label>
+              <input type="text" id="trade-name-1" name="trade-name-1" placeholder="Enter trade name">
+            </div>
+            <div class="input-row">
+              <div class="btn flex-3">
+                <label for="business-street-name-1">Business Street name</label>
+                <input type="text" id="business-street-name-1" name="business-street-name-1" placeholder="Enter street name">
+              </div>
+              <div class="btn flex-1">
+                <label for="business-house-number-1">House number</label>
+                <input type="text" id="business-house-number-1" name="business-house-number-1" placeholder="Enter house number">
+              </div>
+              <div class="btn flex-1">
+                <label for="business-suffix-1">Suffix</label>
+                <input type="text" id="business-suffix-1" name="business-suffix-1" placeholder="Enter suffix">
+              </div>
+            </div>
+            <div class="input-row">
+              <div class="btn flex-1">
+                <label for="business-postcode-1">Postal Code</label>
+                <input type="text" id="business-postcode-1" name="business-postcode-1" placeholder="Enter postal code">
+              </div>
+              <div class="btn flex-3">
+                <label for="business-city-1">City</label>
+                <input type="text" id="business-city-1" name="business-city-1" placeholder="Enter city">
+              </div>
+            </div>
+            <div class="btn flex-1">
+              <label for="company-start-date-1">Company start date</label>
+              <input type="date" id="company-start-date-1" name="company-start-date-1">
+            </div>
+            <div class="btn flex-1">
+              <label for="company-phone-number-1">Company phone number</label>
+              <input type="text" id="company-phone-number-1" name="company-phone-number-1" placeholder="Enter company phone number">
+            </div>
+            <div class="btn flex-1">
+              <label for="company-website-1">Company website</label>
+              <input type="text" id="company-website-1" name="company-website-1" placeholder="Enter company website">
+            </div>
+            <div style="margin: 2em 0;"></div>
+            <h1>Legal form</h1>
+            <h4>What is the legal form of the company? Read the explanation</h4>
+            <div class="checkbox-group">
+              <label class="checkbox-label">
+                <input type="checkbox" id="legal-form-sole-proprietorship-1" name="legal-form-1" value="sole-proprietorship"> Sole proprietorship. Complete question 3 and skip question 4.
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" id="legal-form-silent-partnership-1" name="legal-form-1" value="silent-partnership"> Silent partnership without a company. Continue with question 4.
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" id="legal-form-informal-association-1" name="legal-form-1" value="informal-association"> Informal association. Continue with question 5.
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" id="legal-form-open-joint-account-1" name="legal-form-1" value="open-joint-account"> Open joint account fund. Continue to answer only questions 5, 8, 9, 10 and 11. Also complete the form ‘Application for Open fund for joint account’. This form can be from our website. Read the explanatory notes.
+              </label>
+            </div>
+
+            <!-- comment for stfaff -->
+            <div class="comment-container">
+              <textarea class="textarea-large" id="comment" placeholder="Enter your comment here..."></textarea>
+              <button type="button" class="leave-comment">Leave Comment</button>
+            </div>
+            <div class="button-container">
+              <button type="button" class="btn-left">Previous</button>
+              <button type="button" class="btn-right next-button">Next</button>
+            </div>
+
+          </div>
+        </form>
+      </div>
+    </div>
+  </template>
+
+
+
+  <!-- Template of page 2 for Form Content -->
+  <template id="form-template-2">
+    <div class="main-cont">
+      <div class="profile-cont">
+
+        <!-- Progress bar. Needs refactoring cause this bitch hardocded rn -->
+        <div class="progress-text" id="progress-text-2">0% Complete</div>
+        <div class="progress-bar-container">
+          <div class="progress-bar" id="progress-bar-2"></div>
+        </div>
+
+        <h1>3 Details of the entrepreneur (sole proprietorship)</h1>
+        <form id="form-2">
+          <div class="input-details">
+            <div class="btn flex-1">
+              <label for="name-2">Name</label>
+              <input type="text" id="name-2" name="name-2" placeholder="Enter name">
+            </div>
+
+            <div class="input-row">
+              <div class="btn flex-3">
+                <label for="street-name-2">Street name</label>
+                <input type="text" id="street-name-2" name="street-name-2" placeholder="Enter street name">
+              </div>
+              <div class="btn flex-1">
+                <label for="house-number-2">House number</label>
+                <input type="text" id="house-number-2" name="house-number-2" placeholder="Enter house number">
+              </div>
+              <div class="btn flex-1">
+                <label for="suffix-2">Suffix</label>
+                <input type="text" id="suffix-2" name="suffix-2" placeholder="Enter suffix">
+              </div>
+            </div>
+
+            <div class="input-row">
+              <div class="btn flex-1">
+                <label for="postcode-2">Postal Code</label>
+                <input type="text" id="postcode-2" name="postcode-2" placeholder="Enter postal code">
+              </div>
+              <div class="btn flex-3">
+                <label for="city-2">City</label>
+                <input type="text" id="city-2" name="city-2" placeholder="Enter city">
+              </div>
+            </div>
+
+            <div class="btn flex-1">
+              <label for="telephone-number-2">Telephone Number</label>
+              <input type="text" id="telephone-number-2" name="telephone-number-2" placeholder="Enter telephone number">
+            </div>
+
+            <div class="btn flex-1">
+              <label for="dob-2">Date of birth</label>
+              <input type="date" id="dob-2" name="dob-2">
+            </div>
+
+            <!-- comment for stfaff -->
+            <div class="comment-container">
+              <textarea class="textarea-large" placeholder="Enter your comment here..."></textarea>
+              <button type="button" class="leave-comment">Leave Comment</button>
+            </div>
+            <div class="button-container">
+              <button type="button" class="btn-left">Previous</button>
+              <button type="button" class="btn-right next-button">Next</button>
+            </div>
+
+          </div>
+        </form>
+      </div>
+    </div>
+  </template>
+
+
+
+  <!-- Template of page 3 for Form Content -->
+  <template id="form-template-3">
+    <div class="main-cont">
+      <div class="profile-cont">
+
+        <!-- Progress bar. Needs refactoring cause this bitch hardocded rn -->
+        <div class="progress-text" id="progress-text-3">0% Complete</div>
+        <div class="progress-bar-container">
+          <div class="progress-bar" id="progress-bar-3"></div>
+        </div>
+
+        <h1>Partner Details</h1>
+        <form id="form-3">
+          <div class="input-details">
+            <div class="btn flex-1">
+              <label for="partner1-name-3">Name of partner 1</label>
+              <input type="text" id="partner1-name-3" name="partner1-name-3" placeholder="Enter name">
+            </div>
+
+            <div class="input-row">
+              <div class="btn flex-3">
+                <label for="street-name-3">Street name</label>
+                <input type="text" id="street-name-3" name="street-name-3" placeholder="Enter street name">
+              </div>
+              <div class="btn flex-1">
+                <label for="house-number-3">House number</label>
+                <input type="text" id="house-number-3" name="house-number-3" placeholder="Enter house number">
+              </div>
+              <div class="btn flex-1">
+                <label for="suffix-3">Suffix</label>
+                <input type="text" id="suffix-3" name="suffix-3" placeholder="Enter suffix">
+              </div>
+            </div>
+
+            <div class="input-row">
+              <div class="btn flex-1">
+                <label for="postcode-3">Postal Code</label>
+                <input type="text" id="postcode-3" name="postcode-3" placeholder="Enter postal code">
+              </div>
+              <div class="btn flex-3">
+                <label for="city-3">City</label>
+                <input type="text" id="city-3" name="city-3" placeholder="Enter city">
+              </div>
+            </div>
+
+            <div class="btn flex-1">
+              <label for="telephone-number-3">Telephone Number</label>
+              <input type="text" id="telephone-number-3" name="telephone-number-3" placeholder="Enter telephone number">
+            </div>
+
+            <div class="btn flex-1">
+              <label for="dob-3">Date of birth</label>
+              <input type="date" id="dob-3" name="dob-3">
+            </div>
+
+            <div class="btn flex-1">
+              <label for="bsn-3">Citizen service number (BSN)</label>
+              <input type="text" id="bsn-3" name="bsn-3" placeholder="Enter BSN">
+            </div>
+
+            <div style="margin: 2em 0;"></div> <!-- Adding larger space between sections -->
+
+            <div class="btn flex-1">
+              <label for="partner2-name-3">Name of partner 2</label>
+              <input type="text" id="partner2-name-3" name="partner2-name-3" placeholder="Enter name">
+            </div>
+
+            <div class="input-row">
+              <div class="btn flex-3">
+                <label for="street-name-3-2">Street name</label>
+                <input type="text" id="street-name-3-2" name="street-name-3" placeholder="Enter street name">
+              </div>
+              <div class="btn flex-1">
+                <label for="house-number-3-2">House number</label>
+                <input type="text" id="house-number-3-2" name="house-number-3" placeholder="Enter house number">
+              </div>
+              <div class="btn flex-1">
+                <label for="suffix-3-2">Suffix</label>
+                <input type="text" id="suffix-3-2" name="suffix-3" placeholder="Enter suffix">
+              </div>
+            </div>
+
+            <div class="input-row">
+              <div class="btn flex-1">
+                <label for="postcode-3-2">Postal Code</label>
+                <input type="text" id="postcode-3-2" name="postcode-3" placeholder="Enter postal code">
+              </div>
+              <div class="btn flex-3">
+                <label for="city-3-2">City</label>
+                <input type="text" id="city-3-2" name="city-3" placeholder="Enter city">
+              </div>
+            </div>
+
+            <div class="btn flex-1">
+              <label for="telephone-number-3-2">Telephone Number</label>
+              <input type="text" id="telephone-number-3-2" name="telephone-number-3" placeholder="Enter telephone number">
+            </div>
+
+            <div class="btn flex-1">
+              <label for="dob-3-2">Date of birth</label>
+              <input type="date" id="dob-3-2" name="dob-3">
+            </div>
+
+            <div class="btn flex-1">
+              <label for="bsn-3-2">Citizen service number (BSN)</label>
+              <input type="text" id="bsn-3-2" name="bsn-3" placeholder="Enter BSN">
+            </div>
+
+            <!-- comment for stfaff -->
+            <div class="comment-container">
+              <textarea class="textarea-large" placeholder="Enter your comment here..."></textarea>
+              <button type="button" class="leave-comment">Leave Comment</button>
+            </div>
+            <div class="button-container">
+              <button type="button" class="btn-left">Previous</button>
+              <button type="button" class="btn-right next-button">Next</button>
+            </div>
+
+          </div>
+        </form>
+      </div>
+    </div>
+  </template>
+
+
+  <!-- Template of page 4 for Form Content -->
+  <template id="form-template-4">
+    <div class="main-cont">
+      <div class="profile-cont">
+
+        <!-- Progress bar. Needs refactoring cause this bitch hardocded rn -->
+        <div class="progress-text" id="progress-text">0% Complete</div>
+        <div class="progress-bar-container">
+          <div class="progress-bar" id="progress-bar"></div>
+        </div>
+
+        <h1 id="form-title">Tax Advisor or Account Details</h1>
+        <form id="form-4">
+          <div class="input-details">
+            <div class="btn flex-1">
+              <label for="name-4">Name</label>
+              <input type="text" id="name-4" name="name-4" placeholder="Enter name">
+            </div>
+
+            <div class="btn flex-1">
+              <label for="contact-name-4">Contact Name</label>
+              <input type="text" id="contact-name-4" name="contact-name-4" placeholder="Enter contact name">
+            </div>
+
+            <div class="input-row">
+              <div class="btn flex-3">
+                <label for="street-name-4">Street name</label>
+                <input type="text" id="street-name-4" name="street-name-4" placeholder="Enter street name">
+              </div>
+              <div class="btn flex-1">
+                <label for="house-number-4">House number</label>
+                <input type="text" id="house-number-4" name="house-number-4" placeholder="Enter house number">
+              </div>
+              <div class="btn flex-1">
+                <label for="suffix-4">Suffix</label>
+                <input type="text" id="suffix-4" name="suffix-4" placeholder="Enter suffix">
+              </div>
+            </div>
+
+            <div class="input-row">
+              <div class="btn flex-1">
+                <label for="postcode-4">Postal Code</label>
+                <input type="text" id="postcode-4" name="postcode-4" placeholder="Enter postal code">
+              </div>
+              <div class="btn flex-3">
+                <label for="city-4">City</label>
+                <input type="text" id="city-4" name="city-4" placeholder="Enter city">
+              </div>
+            </div>
+
+            <div class="btn flex-1">
+              <label for="telephone-number-4">Telephone Number</label>
+              <input type="text" id="telephone-number-4" name="telephone-number-4" placeholder="Enter telephone number">
+            </div>
+
+            <div class="btn flex-1">
+              <label for="tax-consultant-registration-number-4">Tax Consultant Registration Number</label>
+              <input type="text" id="tax-consultant-registration-number-4" name="tax-consultant-registration-number-4" placeholder="Enter tax consultant registration number">
+            </div>
+
+            <!-- comment for stfaff -->
+            <div class="comment-container">
+              <textarea class="textarea-large" placeholder="Enter your comment here..."></textarea>
+              <button type="button" class="leave-comment">Leave Comment</button>
+            </div>
+            <div class="button-container">
+              <button type="button" class="btn-left">Previous</button>
+              <button type="button" class="btn-right next-button">Next</button>
+            </div>
+
+          </div>
+        </form>
+      </div>
+    </div>
+  </template>
+
+
+
+  <!-- Template of page 5 for Form Content -->
+  <template id="form-template-5">
+    <div class="main-cont">
+      <div class="profile-cont">
+        <div class="progress-text" id="progress-text-5">0% Complete</div>
+        <div class="progress-bar-container">
+          <div class="progress-bar" id="progress-bar-5"></div>
+        </div>
+        <h1>Previous history of the company</h1>
+
+        <form id="form-5">
+          <div class="input-details">
+
+            <div class="btn">
+              <h4>Is the company entirely newly established?</h4>
+              <div class="checkbox-group">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="newly-established-yes" name="newly-established" value="yes"> Yes
+                </label>
+                <label class="checkbox-label">
+                  <input type="checkbox" id="newly-established-no" name="newly-established" value="no"> No, the enterprise stems from 1 or more other enterprises
+                </label>
+              </div>
+            </div>
+
+            <div class="btn flex-1">
+              <label for="company1-name">Name company 1</label>
+              <input type="text" id="company1-name" name="company1-name" placeholder="Enter company name">
+            </div>
+
+            <div class="input-row">
+              <div class="btn flex-3">
+                <label for="street-name">Street name</label>
+                <input type="text" id="street-name" name="street-name" placeholder="Enter street name">
+              </div>
+              <div class="btn flex-1">
+                <label for="house-number">House number</label>
+                <input type="text" id="house-number" name="house-number" placeholder="Enter house number">
+              </div>
+              <div class="btn flex-1">
+                <label for="suffix">Suffix</label>
+                <input type="text" id="suffix" name="suffix" placeholder="Enter suffix">
+              </div>
+            </div>
+
+            <div class="input-row">
+              <div class="btn flex-1">
+                <label for="postcode">Postcode</label>
+                <input type="text" id="postcode" name="postcode" placeholder="Enter postcode">
+              </div>
+              <div class="btn flex-3">
+                <label for="city">City</label>
+                <input type="text" id="city" name="city" placeholder="Enter city">
+              </div>
+            </div>
+
+            <div class="input-row">
+              <div class="btn flex-1">
+                <label for="vat-id">VAT identification number</label>
+                <input type="text" id="vat-id" name="vat-id" placeholder="Enter VAT identification number">
+              </div>
+
+              <div class="btn flex-1">
+                <label for="payroll-tax-number">Payroll tax number</label>
+                <input type="text" id="payroll-tax-number" name="payroll-tax-number" placeholder="Enter payroll tax number">
+              </div>
+            </div>
+
+            <div class="btn">
+              <h4>Will company continue to exist?</h4>
+              <div class="checkbox-group">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="company-exist-yes" name="company-exist" value="yes"> Yes
+                </label>
+                <label class="checkbox-label">
+                  <input type="checkbox" id="company-exist-no" name="company-exist" value="no"> No
+                </label>
+              </div>
+            </div>
+
+            <!-- comment for stfaff -->
+            <div class="comment-container">
+              <textarea class="textarea-large" placeholder="Enter your comment here..."></textarea>
+              <button type="button" class="leave-comment">Leave Comment</button>
+            </div>
+            <div class="button-container">
+              <button type="button" class="btn-left">Previous</button>
+              <button type="button" class="btn-right next-button">Next</button>
+            </div>
+
+          </div>
+        </form>
+      </div>
+    </div>
+  </template>
+
+
+
+  <!-- Template of page 6 for Form Content -->
+  <template id="form-template-6">
+    <div class="main-cont">
+      <div class="profile-cont">
+        <div class="progress-text" id="progress-text-6">0% Complete</div>
+        <div class="progress-bar-container">
+          <div class="progress-bar" id="progress-bar-6"></div>
+        </div>
+        <h1>Nature of the company</h1>
+
+        <form id="form-6">
+          <div class="input-details">
+            <div class="btn flex-1">
+              <h4>What are the activities? Describe as fully as possible the activities of the enterprise. Also state which goods and services the company provides. Read the explanation.</h4>
+              <textarea id="activities-6" name="activities-6" rows="10" placeholder="Describe the activities of the company" class="textarea-large"></textarea>
+            </div>
+
+            <!-- comment for stfaff -->
+            <div class="comment-container">
+              <textarea class="textarea-large" placeholder="Enter your comment here..."></textarea>
+              <button type="button" class="leave-comment">Leave Comment</button>
+            </div>
+            <div class="button-container">
+              <button type="button" class="btn-left">Previous</button>
+              <button type="button" class="btn-right next-button">Next</button>
+            </div>
+
+          </div>
+        </form>
+      </div>
+    </div>
+  </template>
+
+
+
+  <!-- Template of page 7 for Form Content -->
+  <template id="form-template-7">
+    <div class="main-cont">
+      <div class="profile-cont">
+        <div class="progress-text" id="progress-text-7">0% Complete</div>
+        <div class="progress-bar-container">
+          <div class="progress-bar" id="progress-bar-7"></div>
+        </div>
+        <h1>Data for VAT (Sales Tax)</h1>
+
+        <form id="form-7">
+          <div class="input-details">
+            <div class="btn flex-1">
+              <label for="turnover-7">Estimate turnover in the starting year</label>
+              <input type="text" id="turnover-7" name="turnover-7" placeholder="€0.00" class="euro-format">
+            </div>
+
+            <div class="btn flex-1">
+              <label for="costs-7">Estimated costs, purchases and investments in the starting year</label>
+              <input type="text" id="costs-7" name="costs-7" placeholder="€0.00" class="euro-format">
+            </div>
+
+            <h4>Will the enterprise supply goods or services to other EU countries? Please read the explanation.</h4>
+            <div class="checkbox-group">
+              <label class="checkbox-label">
+                <input type="checkbox" id="supply-eu-yes-7" name="supply-eu-7" value="yes"> Yes
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" id="supply-eu-no-7" name="supply-eu-7" value="no"> No
+              </label>
+            </div>
+
+            <div class="btn flex-1">
+              <label for="clients-7">How many clients or customers do you expect in the first year?</label>
+              <input type="text" id="clients-7" name="clients-7" placeholder="Enter number of clients or customers">
+            </div>
+
+            <h4>What is the correspondence address for VAT purposes?</h4>
+            <div class="checkbox-group">
+              <label class="checkbox-label">
+                <input type="checkbox" id="vat-address-business-7" name="vat-address-7" value="business"> Business address (same as question 1b)
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" id="vat-address-tax-adviser-7" name="vat-address-7" value="tax-adviser"> Tax adviser address (same as question 5)
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" id="vat-address-other-7" name="vat-address-7" value="other"> Other address. Please enter this address below.
+              </label>
+            </div>
+
+            <div class="input-row">
+              <div class="btn flex-3">
+                <label for="street-name-7">Street name</label>
+                <input type="text" id="street-name-7" name="street-name-7" placeholder="Enter street name">
+              </div>
+              <div class="btn flex-1">
+                <label for="house-number-7">House number</label>
+                <input type="text" id="house-number-7" name="house-number-7" placeholder="Enter house number">
+              </div>
+              <div class="btn flex-1">
+                <label for="suffix-7">Suffix</label>
+                <input type="text" id="suffix-7" name="suffix-7" placeholder="Enter suffix">
+              </div>
+            </div>
+
+            <div class="input-row">
+              <div class="btn flex-1">
+                <label for="postcode-7">Postal Code</label>
+                <input type="text" id="postcode-7" name="postcode-7" placeholder="Enter postal code">
+              </div>
+              <div class="btn flex-3">
+                <label for="city-7">City</label>
+                <input type="text" id="city-7" name="city-7" placeholder="Enter city">
+              </div>
+            </div>
+
+            <div style="margin: 2em 0;"></div>
+
+            <h1>Staff</h1>
+            <h4>Does your company have staff employed? Read the explanation.</h4>
+            <div class="checkbox-group">
+              <label class="checkbox-label">
+                <input type="checkbox" id="staff-yes-7" name="staff-7" value="yes"> Yes. Also fill in and submit the form ‘Notification of Payroll Taxes Employer’. Also fill in the form ‘Notification of Payroll Taxes Transfer of Activities’ and send it along if you have answered question 5a with No. You can download these forms from our website.
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" id="staff-no-7" name="staff-7" value="no"> No
+              </label>
+            </div>
+
+            <div style="margin: 2em 0;"></div>
+
+            <h1>Attach documents</h1>
+            <h4>Please tick which documents you attach. Make copies or printouts and attach them to the form.</h4>
+            <div class="checkbox-group">
+              <label class="checkbox-label">
+                <input type="checkbox" id="document-partnership-agreement-7" name="document-7" value="partnership-agreement"> Partnership agreement (in case of a silent partnership without a company)
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" id="document-wage-tax-notification-7" name="document-7" value="wage-tax-notification"> Form ‘Wage tax notification Employer’ (if you employ personnel)
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" id="document-open-fund-7" name="document-7" value="open-fund"> Form ‘Notification Open fund for collective account’
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" id="document-wage-tax-return-7" name="document-7" value="wage-tax-return"> Form ‘Wage tax return transfer of activities’ (if you have personnel in your employment and answered question 5a with No)
+              </label>
+            </div>
+
+            <!-- comment for stfaff -->
+            <div class="comment-container">
+              <textarea class="textarea-large" placeholder="Enter your comment here..."></textarea>
+              <button type="button" class="leave-comment">Leave Comment</button>
+            </div>
+            <div class="button-container">
+              <button type="button" class="btn-left">Previous</button>
+              <button type="button" class="btn-right next-button">Next</button>
+            </div>
+
+          </div>
+        </form>
+      </div>
+    </div>
+  </template>
+
+
+
+  <!-- Template of page 8 for Form Content -->
+  <template id="form-template-8">
+    <div class="main-cont">
+      <div class="profile-cont">
+        <div class="progress-text" id="progress-text-8">0% Complete</div>
+        <div class="progress-bar-container">
+          <div class="progress-bar" id="progress-bar-8"></div>
+        </div>
+        <h1>Signatures</h1>
+
+        <form id="form-8">
+          <div class="input-details">
+            <div class="btn flex-1">
+              <label for="initials-name-8">Initial(s) and name</label>
+              <input type="text" id="initials-name-8" name="initials-name-8" placeholder="Enter initial(s) and name">
+            </div>
+
+            <div class="input-row">
+              <div class="btn flex-3">
+                <label for="street-name-8">Street name</label>
+                <input type="text" id="street-name-8" name="street-name-8" placeholder="Enter street name">
+              </div>
+              <div class="btn flex-1">
+                <label for="house-number-8">House number</label>
+                <input type="text" id="house-number-8" name="house-number-8" placeholder="Enter house number">
+              </div>
+              <div class="btn flex-1">
+                <label for="suffix-8">Suffix</label>
+                <input type="text" id="suffix-8" name="suffix-8" placeholder="Enter suffix">
+              </div>
+            </div>
+
+            <div class="input-row">
+              <div class="btn flex-1">
+                <label for="postcode-8">Postal Code</label>
+                <input type="text" id="postcode-8" name="postcode-8" placeholder="Enter postal code">
+              </div>
+              <div class="btn flex-3">
+                <label for="city-8">City</label>
+                <input type="text" id="city-8" name="city-8" placeholder="Enter city">
+              </div>
+            </div>
+
+            <div class="btn flex-1">
+              <label for="telephone-number-8">Telephone Number</label>
+              <input type="text" id="telephone-number-8" name="telephone-number-8" placeholder="Enter telephone number">
+            </div>
+
+            <div class="btn flex-1">
+              <label for="dob-8">Date of birth</label>
+              <input type="date" id="dob-8" name="dob-8">
+            </div>
+
+            <div class="btn flex-1">
+              <label for="signature-8">Signature</label>
+              <img type="image" id="signature-8"  name="signature-8" placeholder="Enter signature">
+            </div>
+
+            <!-- comment for stfaff -->
+            <div class="comment-container">
+              <textarea class="textarea-large" placeholder="Enter your comment here..."></textarea>
+              <button type="button" class="leave-comment">Leave Comment</button>
+            </div>
+            <div class="button-container">
+              <button type="button" class="btn-left">Previous</button>
+              <button type="button" id="submit-btn" class="btn-right next-button">Next</button>
+            </div>
+
+          </div>
+        </form>
+      </div>
+    </div>
+  </template>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const log = sessionStorage.getItem("adminlog");
+    if (!log) {
+      window.location.href = 'login-admin.html';
+    }
+  });
+</script>
+</body>
+</html>
+

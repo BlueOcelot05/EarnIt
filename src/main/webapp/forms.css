@@ -1,0 +1,258 @@
+* {
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+    box-sizing: border-box;
+}
+
+body {
+    margin-top: 1.5em;
+    padding: 0 6%;
+    background-color: #ECECEC;
+}
+
+.main-cont {
+    flex: 1;
+    margin-top: 5em;
+    margin-bottom: 15em;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: auto;
+    overflow: hidden;
+}
+
+.profile-cont {
+    width: 100%;
+    max-width: 40em;
+}
+
+
+.input-details {
+    display: flex;
+    gap: 0.5em;
+    flex-direction: column;
+    justify-content: stretch;
+    width: 100%;
+    margin-bottom: 4em;
+}
+
+h1 {
+    font-weight: 500;
+    line-height: 1.2;
+    font-size: 2em;
+    margin-bottom: 1.5em;
+}
+
+h4 {
+    font-weight: 400;
+    line-height: 1.5;
+    font-size: 1em;
+    margin-bottom: 0.5em;
+    color: #747474;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+label {
+    font-weight: 400;
+    margin-bottom: 0.5em;
+    color: #747474;
+    text-align: left;
+    width: 100%;
+}
+
+input {
+    width: 100%;
+    margin-bottom: 1.5em;
+    padding: 1em 0.75em;
+    font-size: 1em;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    background-color: #ffffff;
+}
+
+input::placeholder {
+    color: #aaa;
+}
+
+.input-row {
+    display: flex;
+    gap: 1.5em;
+    width: 100%;
+    flex-direction: row;
+    justify-content: stretch;
+}
+
+
+.checkbox-group input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 1em;
+    height: 1em;
+    display: inline-block;
+    border: 1px solid #ccc;
+    border-radius: 0.25em;
+    margin-right: 0.5em;
+    outline: none;
+    cursor: pointer;
+    position: relative;
+    padding: 0.6em 0.6em;
+    background-color: white;
+}
+
+.checkbox-group input[type="checkbox"]:checked {
+    background-color: black;
+    border-color: black;
+}
+
+.checkbox-group input[type="checkbox"]:checked::before {
+    content: "";
+    position: absolute;
+    top: 0.05em;
+    left: 0.35em;
+    width: 0.3em;
+    height: 0.6em;
+    border: solid white;
+    border-width: 0 0.2em 0.2em 0;
+    transform: rotate(45deg);
+}
+
+.button-row {
+    display: flex;
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 1.5em;
+    margin-top: 1.5em;
+}
+
+p {
+    font-size: 1em;
+    color: #333333;
+    margin-bottom: 2em;
+    line-height: 1.5;
+}
+
+.btn {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.checkbox-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5em;
+    align-items: flex-start;
+    margin: 1em 0 2em 0;
+}
+
+.checkbox-group .checkbox-label {
+    display: flex;
+    align-items: center;
+}
+
+.checkbox-group label input[type="checkbox"] {
+    margin-bottom: 0;
+}
+
+.button-container {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: 1.5em;
+}
+
+.btn-left, .btn-right, .leave-comment {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+    max-width: 15em;
+    padding: 1em 0.75em;
+    font-size: 1em;
+    font-weight: 500;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.btn-right {
+    background-color: black;
+    color: white;
+}
+
+.btn-left, .leave-comment {
+    color: black;
+    background-color: #DFE3F2;
+}
+
+.flex-1 {
+    flex: 1;
+}
+
+.flex-3 {
+    flex: 3;
+}
+
+textarea.textarea-large {
+    width: 100%;
+    margin-bottom: 1.5em;
+    height: 10em;
+    padding: 1em 0.75em;
+    font-size: 1em;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    background-color: #ffffff;
+    resize: vertical;
+}
+
+.euro-format {
+    font-family: 'Inter', sans-serif;
+    font-size: 1em;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    background-color: #ffffff;
+    padding: 1em 0.75em;
+    margin-bottom: 1.5em;
+    width: 100%;
+}
+
+.progress-bar-container {
+    width: 100%;
+    background-color: #ccc;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 1em;
+}
+
+.progress-bar {
+    height: 3px;
+    background-color: #000000;
+    transition: width 0.3s;
+}
+
+.progress-text {
+    text-align: left;
+    font-size: 1em;
+    margin-bottom: 0.5em;
+    color: #333;
+}
+
+.accordion.active .accordion-content {
+    padding: 1em 2em 3em 2em !important;
+}
+
+.signature-canvas {
+    border: 1px solid #000;
+    margin-bottom: 10px;
+}

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Next Page</title>
+    <script>
+        window.onload = function() {
+            let selections = JSON.parse(localStorage.getItem('selections'));
+            if (selections.option1) {
+                document.getElementById('option1Content').style.display = 'block';
+            }
+            if (selections.option2) {
+                document.getElementById('option2Content').style.display = 'block';
+            }
+            if (selections.option3) {
+                document.getElementById('option3Content').style.display = 'block';
+            }
+            // Hide the button if no content is selected
+            if (!selections.option1 && !selections.option2 && !selections.option3) {
+                document.getElementById('nextButton').style.display = 'none';
+            }
+        };
+    </script>
+</head>
+<body>
+<h1>Next Page</h1>
+<div id="option1Content" style="display: none;">
+    <p>This is content for Option 1.</p>
+</div>
+<div id="option2Content" style="display: none;">
+    <p>This is content for Option 2.</p>
+</div>
+<div id="option3Content" style="display: none;">
+    <p>This is content for Option 3.</p>
+</div>
+<button id="nextButton" onclick="window.location.href='testsetup3final.html'">Next</button>
+</body>
+</html>

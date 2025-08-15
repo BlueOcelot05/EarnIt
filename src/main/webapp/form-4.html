@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tax Advisor or Account Details</title>
+
+    <link rel="stylesheet" href="forms.css">
+    <link rel="stylesheet" href="navbar.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body.hidden {
+            visibility: hidden;
+        }
+    </style>
+    <script src="authCheck.js" defer></script>
+    <script src="navbar.js" defer></script>
+
+</head>
+
+<body class="hidden">
+<div id="navbar-placeholder"></div>
+<div class="main-cont">
+    <div class="profile-cont">
+        <div class="progress-text" id="progress-text">0% Complete</div>
+        <div class="progress-bar-container">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+        <h1 id="form-title">Tax Advisor or Account Details</h1>
+
+        <form id="form-4">
+            <div class="input-details">
+                <div class="btn flex-1">
+                    <label for="name-4">Name</label>
+                    <input type="text" id="name-4" name="name-4" placeholder="Enter name">
+                </div>
+
+                <div class="btn flex-1">
+                    <label for="contact-name-4">Contact Name</label>
+                    <input type="text" id="contact-name-4" name="contact-name-4" placeholder="Enter contact name">
+                </div>
+
+                <div class="input-row">
+                    <div class="btn flex-3">
+                        <label for="street-name-4">Street name</label>
+                        <input type="text" id="street-name-4" name="street-name-4" placeholder="Enter street name">
+                    </div>
+                    <div class="btn flex-1">
+                        <label for="house-number-4">House number</label>
+                        <input type="text" id="house-number-4" name="house-number-4" placeholder="Enter house number">
+                    </div>
+                    <div class="btn flex-1">
+                        <label for="suffix-4">Suffix</label>
+                        <input type="text" id="suffix-4" name="suffix-4" placeholder="Enter suffix">
+                    </div>
+                </div>
+
+                <div class="input-row">
+                    <div class="btn flex-1">
+                        <label for="postcode-4">Postal Code</label>
+                        <input type="text" id="postcode-4" name="postcode-4" placeholder="Enter postal code">
+                    </div>
+                    <div class="btn flex-3">
+                        <label for="city-4">City</label>
+                        <input type="text" id="city-4" name="city-4" placeholder="Enter city">
+                    </div>
+                </div>
+
+                <div class="btn flex-1">
+                    <label for="telephone-number-4">Telephone Number</label>
+                    <input type="text" id="telephone-number-4" name="telephone-number-4" placeholder="Enter telephone number">
+                </div>
+
+                <div class="btn flex-1">
+                    <label for="tax-consultant-registration-number-4">Tax Consultant Registration Number</label>
+                    <input type="text" id="tax-consultant-registration-number-4" name="tax-consultant-registration-number-4" placeholder="Enter tax consultant registration number">
+                </div>
+
+                <div class="button-container">
+                    <button type="button" class="btn-left">Previous</button>
+                    <button type="button" id="btn-right-4" class="btn-right">Continue</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const form = document.getElementById("form-4");
+        const inputs = form.querySelectorAll("input[type='text'], input[type='date']");
+        const progressBar = document.getElementById("progress-bar");
+        const progressText = document.getElementById("progress-text");
+
+        function updateProgress() {
+            const filledInputs = Array.from(inputs).filter(input => input.value.trim() !== "").length;
+            const totalInputs = inputs.length;
+            const progressIncrement = 12.5 / totalInputs;
+            const progressPercentage = 37 + Math.round(filledInputs * progressIncrement);
+            progressBar.style.width = progressPercentage + "%";
+            progressText.textContent = progressPercentage + "% Complete";
+        }
+
+        inputs.forEach(input => {
+            input.addEventListener("input", updateProgress);
+        });
+
+        updateProgress();
+
+        function getQueryParam(param) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(param);
+        }
+
+        const selectedLegalForm = getQueryParam('legalForm');
+
+        if (selectedLegalForm) {
+            document.getElementById('btn-right-4').addEventListener('click', function() {
+                let nextForm = '';
+                if (selectedLegalForm === 'sole-proprietorship' || selectedLegalForm === 'silent-partnership') {
+                    nextForm = 'form-5.html';
+                } else if (selectedLegalForm === 'informal-association') {
+                    nextForm = 'form-6.html';
+                } else if (selectedLegalForm === 'open-joint-account') {
+                    nextForm = 'form-7.html';
+                }
+                saveDetails(nextForm, selectedLegalForm);
+            });
+        }
+
+        function saveDetails(targetUrl, legalForm) {
+            const name = document.getElementById("name-4").value;
+            const contactName = document.getElementById("contact-name-4").value;
+            const streetName = document.getElementById("street-name-4").value;
+            const houseNumber = document.getElementById("house-number-4").value;
+            const suffix = document.getElementById("suffix-4").value;
+            const postalCode = document.getElementById("postcode-4").value;
+            const city = document.getElementById("city-4").value;
+            const phoneNumber = document.getElementById("telephone-number-4").value;
+            const regNumber = document.getElementById("tax-consultant-registration-number-4").value;
+
+            const body = `${encodeURIComponent("name")}=${encodeURIComponent(name)}&` +
+                `${encodeURIComponent("contactName")}=${encodeURIComponent(contactName)}&` +
+                `${encodeURIComponent("streetName")}=${encodeURIComponent(streetName)}&` +
+                `${encodeURIComponent("houseNumber")}=${encodeURIComponent(houseNumber)}&` +
+                `${encodeURIComponent("suffix")}=${encodeURIComponent(suffix)}&` +
+                `${encodeURIComponent("postalCode")}=${encodeURIComponent(postalCode)}&` +
+                `${encodeURIComponent("city")}=${encodeURIComponent(city)}&` +
+                `${encodeURIComponent("phoneNumber")}=${encodeURIComponent(phoneNumber)}&` +
+                `${encodeURIComponent("regNumber")}=${encodeURIComponent(regNumber)}`;
+
+            fetch('./api/forms/taxadvisor', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded'
+                },
+                body: body
+            })
+                .then(response => {
+                    if (response.ok) {
+                        alert('Form 4 successfully saved');
+                        window.location.href = `${targetUrl}?legalForm=${encodeURIComponent(legalForm)}`;
+                    } else {
+                        return response.text().then(text => { throw new Error(text) });
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Form 4 submission failed: ' + error.message);
+                });
+        }
+    });
+</script>
+
+</body>
+</html>

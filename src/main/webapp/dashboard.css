@@ -1,0 +1,592 @@
+* {
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 1em;
+    box-sizing: border-box;
+}
+
+body {
+    margin: 1.5em 0;
+    padding: 0 6%;
+    background-color: #ECECEC;
+}
+
+/* -------------------------------- font styling -------------------------------- */
+
+h3.light-text, h3.taxes-date {
+    color: #9A9A9A;
+    font-weight: 300;
+}
+
+.tax-date-block {
+    display: flex;
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.h3.light-text {
+    margin-right: auto;
+}
+
+.h3.taxes-date {
+    flex: 1;
+    margin-left: auto;
+    text-align: right;
+}
+
+.amount {
+    font-size: 2.5em;
+    font-weight: 500;
+}
+
+#quarterly-percentage {
+    margin-top: auto;
+    font-size: 4.5em;
+    font-weight: 500;
+    color: #DFE3F2;
+    margin-bottom: 0;
+    padding-bottom: 0;
+    line-height: 0.75;
+}
+
+.percentage-arrow {
+    height: 0.7em;
+    margin-right: 0;
+}
+
+.percentage-arrow-large {
+    height: 0.7em;
+    margin-top: 0.05em;
+    margin-right: 0.1em;
+}
+
+/* -------------------------------- Main dashboard screen -------------------------------- */
+
+.dashboard-container {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    gap: 1.5em;
+    height: 80vh;
+}
+
+.left-column {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 1.5em;
+    border-radius: 10px;
+    background-color: white;
+}
+
+.income-overview {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+    width: 100%;
+}
+
+.right-column {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5em;
+}
+
+.top-section {
+    flex : 4;
+    display: flex;
+    flex-direction: row;
+    gap: 1.5em;
+}
+
+.top-left, .top-right {
+    flex: 1;
+    padding: 1.5em;
+    background-color: white;
+    height: auto;
+    gap: 1em;
+    border-radius: 10px;
+}
+
+.top-right, .top-left {
+    display: flex;
+    background-color: white;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 1em;
+}
+
+button.file-taxes-button {
+    margin-top: auto;
+    flex: 1;
+    flex-grow: 0;
+    font-size: 1.1em;
+    font-weight: 500;
+    padding: 1.2em 1.2em;
+    background-color: #F3F4F9;
+    color: #282828;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    width: 100%;
+    align-self: stretch;
+}
+
+.bottom-section {
+    flex: 6;
+    padding: 1.5em;
+    background-color: white;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+}
+
+.bottom-section::after {
+    content: "";
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 25%;
+    position: absolute;
+    background: linear-gradient(to top, white 0%, white 30%, transparent 100%);
+    pointer-events: none;
+}
+
+
+/* -------------------------------- Notifications -------------------------------- */
+
+.notification {
+    margin-top: 0.75em;
+    display: flex;
+    justify-content: space-between; /* Space between message and date */
+    align-items: flex-start;
+    padding: 0.5em 0;
+    background-color: #F3F4F9;
+    border-radius: 10px;
+}
+
+.notification-content {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    padding: 0.7em 1.2em;
+    line-height: 1.6;
+    font-weight: 300;
+    color: #535353;
+    letter-spacing: 0.02em;
+}
+
+.notifications-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1em;
+}
+
+.notifications-indicator {
+    background-color: red;
+    color: white;
+    border-radius: 5px;
+    padding: 0.2em 0.5em;
+    font-size: 0.6em;
+    font-weight: 500;
+    margin-left: 0.5em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+}
+
+.notification-date {
+    margin-left: 1em; /* Space between message and date */
+    color: #333;
+    font-weight: 200;
+    white-space: nowrap; /* Prevent date from wrapping */
+    align-self: flex-start;
+}
+
+.view-all-notifications, .recent-notifications {
+    display: flex;
+    align-items: center;
+    font-size: 1.1em;
+    color: #535353;
+    text-decoration: none;
+    cursor: pointer;
+    font-weight: 400;
+}
+
+.arrow-right {
+    height: 0.8em;
+    margin-left: 0.4em;
+    color: #535353;
+}
+
+
+/* -------------------------------- Income chart -------------------------------- */
+
+.chart-text {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin-bottom: 1em;
+}
+
+.chart-text .income-overview {
+    display: flex;
+    flex-direction: column;
+}
+
+.chart-text .income-percentage {
+    display: flex;
+    align-items: flex-start;
+}
+
+.chart-text h3.light-text {
+    margin-bottom: 1em;
+}
+
+.income-amount {
+    font-size: 3.5em;
+    font-weight: 400;
+}
+
+.income-percentage {
+    align-items: flex-start;
+    font-size: 7em;
+    font-weight: 400;
+    line-height: 0.8;
+    color: #DFE3F2;
+}
+
+.income-bar-chart {
+    width: 100%;
+    align-self: flex-end;
+}
+
+#incomeCanvas {
+    width: 100% !important;
+    height: 500px !important;
+}
+
+/* -------------------------------- input earnings -------------------------------- */
+
+.main-cont {
+    height: auto;
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.income-input-cont {
+    width: 70em;
+    min-width: 40em;
+    margin: 0;
+    padding: 3em 3em 4em 3em;
+    border-radius: 10px;
+
+    background-color: white;
+}
+
+.income-form {
+    display: flex;
+    flex-direction: row;
+    gap: 1.5em;
+}
+
+.income-input-cont h1, .filings-header h1 {
+    font-weight: 500;
+    line-height: 1.2;
+    font-size: 2em;
+    text-align: left;
+}
+
+.income-input-cont h1 {
+    margin-bottom: 2em;
+}
+
+.input-details-row, .output-details-row {
+    display: flex;
+    gap: 3em;
+}
+
+.input-details-row {
+    margin-bottom: 2em;
+}
+
+.input-box, .output-line {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.main-cont label {
+    font-weight: 400;
+    margin-bottom: 0.5em;
+    color: #747474;
+}
+
+.main-cont input {
+    margin-bottom: 1em;
+    padding: 1em 0.75em;
+    font-size: 1em;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    width: 100%;
+}
+
+input::placeholder {
+    color: #aaa;
+}
+
+.output-line input {
+    border: none;
+    border-bottom: 1px solid #ccc;
+    border-radius: 0;
+    background-color: transparent;
+    padding: 0.75em 0;
+    margin-bottom: 0;
+    pointer-events: none;
+}
+
+.output-line input:focus {
+    outline: none;
+}
+
+.submit-btn, .file-taxes-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+}
+
+.section-right {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-end;
+    position: relative;
+}
+
+.submit-btn {
+    bottom: 0;
+    right: 0;
+    font-size: 1em;
+    font-weight: 500;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    background-color: black;
+    color: white;
+    padding: 1em 1.5em;
+}
+
+#submit-btn {
+    position: absolute;
+    width: auto;
+}
+
+.fields-left {
+    flex: 2;
+}
+
+.file-taxes-btn {
+    background-color: white;
+    color: black;
+    border: 1px solid black !important;
+}
+
+.arrow-icon-white {
+    height: 1em;
+}
+
+.arrow-icon-black {
+    height: 1em;
+}
+
+/* tax filings history */
+
+.tax-filings-history {
+    display: flex;
+    flex-direction: column;
+    width: 70em;
+    min-width: 70em;
+}
+
+.filing-entry {
+    align-items: center;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    width: 100%;
+    margin: 0;
+}
+
+.filing-status {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.checkbox-container {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    margin-right: 2em;
+}
+
+.checkbox-container label {
+    white-space: nowrap;
+}
+
+.checkbox-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5em;
+}
+
+.checkbox-group input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 1em;
+    height: 1em;
+    display: inline-block;
+    border: 1px solid #ccc;
+    border-radius: 0.25em;
+    margin-right: 0.5em;
+    outline: none;
+    cursor: pointer;
+    position: relative;
+    padding: 0.6em 0.6em;
+    background-color: white;
+}
+
+.checkbox-group input[type="checkbox"]:checked {
+    background-color: black;
+    border-color: black;
+}
+
+.checkbox-group input[type="checkbox"]:checked::before {
+    content: "";
+    position: absolute;
+    top: 0.05em;
+    left: 0.35em;
+    width: 0.3em;
+    height: 0.6em;
+    border: solid white;
+    border-width: 0 0.2em 0.2em 0;
+    transform: rotate(45deg);
+}
+
+.checkbox-group .checkbox-label {
+    display: flex;
+}
+
+.checkbox-group label input[type="checkbox"] {
+    margin-bottom: 0 !important;
+}
+
+.filings-right {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 2em;
+}
+
+h4 {
+    font-size: 1.4em;
+    font-weight: 500;
+}
+
+/* dynamic tax filings */
+
+.dynamic-box-container {
+    display: flex;
+    flex-direction: column;
+    width: 70em;
+    max-width: 70em;
+    margin-top: 2em;
+    gap: 1em;
+}
+
+.outer-box {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 2em 2em 1.5em 2em;
+    background-color: white;
+    border-radius: 10px;
+}
+
+.inner-box {
+    flex: 1;
+    margin: 0 1em;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.box-content {
+    margin-bottom: 0.5em;
+}
+
+.box-content span {
+    font-weight: 500;
+}
+
+.separator {
+    border-top: 1px solid #000;
+    margin: 1em 0;
+}
+
+.filed-date {
+    align-self: flex-end;
+    margin-bottom: 1em;
+}
+
+.remove-btn {
+    align-self: flex-end;
+    background-color: white;
+    color: black;
+    border: 1px solid #000;
+    padding: 0.75em 1.5em;
+    font-size: 1em;
+    font-weight: 500;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.5em;
+}
+
+.file-quarter-btn:disabled {
+    background-color: #DFE3F2;
+    cursor: not-allowed;
+    color: black;
+}
+
+.bar-text {
+    position: absolute;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: #747474;
+    text-align: center;
+    transform: translateX(-50%);
+    white-space: nowrap;
+}

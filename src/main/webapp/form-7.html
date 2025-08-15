@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data for VAT (Sales Tax)</title>
+
+    <link rel="stylesheet" href="forms.css">
+    <link rel="stylesheet" href="navbar.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+    <style>
+        body.hidden {
+            visibility: hidden;
+        }
+    </style>
+    <script src="authCheck.js" defer></script>
+    <script src="navbar.js" defer></script>
+
+</head>
+
+<body class="hidden">
+<div id="navbar-placeholder"></div>
+<div class="main-cont">
+    <div class="profile-cont">
+        <div class="progress-text" id="progress-text">75% Complete</div>
+        <div class="progress-bar-container">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+        <h1>Data for VAT (Sales Tax)</h1>
+
+        <form id="form-7">
+            <div class="input-details">
+                <div class="btn flex-1">
+                    <label for="turnover-7">Estimate turnover in the starting year</label>
+                    <input type="text" id="turnover-7" name="turnover-7" placeholder="~€5000.00"
+                           class="euro-format">
+                </div>
+
+                <div class="btn flex-1">
+                    <label for="costs-7">Estimated costs, purchases and investments in the starting
+                        year</label>
+                    <input type="text" id="costs-7" name="costs-7" placeholder="~€0.00"
+                           class="euro-format">
+                </div>
+
+                <h4>Will the enterprise supply goods or services to other EU countries? Please read
+                    the explanation.</h4>
+                <div class="checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="supply-eu-yes-7" name="supply-eu-7" value="true">
+                        Yes
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="supply-eu-no-7" name="supply-eu-7" value="false"
+                               checked> No
+                    </label>
+                </div>
+
+                <div class="btn flex-1">
+                    <label for="clients-7">How many clients or customers do you expect in the first
+                        year?</label>
+                    <input type="text" id="clients-7" name="clients-7"
+                           placeholder="Enter number of clients or customers">
+                </div>
+
+                <h4>What is the correspondence address for VAT purposes?</h4>
+                <div class="checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="vat-address-business-7" name="vat-address-7"
+                               value="business"> Business address
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="vat-address-tax-adviser-7" name="vat-address-7"
+                               value="tax-adviser"> Tax adviser address
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="vat-address-other-7" name="vat-address-7"
+                               value="other"> Other address. Please enter this address below.
+                    </label>
+                </div>
+
+                <div id="address-fields" style="display: none;">
+                    <div class="input-row">
+                        <div class="btn flex-3">
+                            <label for="street-name-7">Street name</label>
+                            <input type="text" id="street-name-7" name="street-name-7"
+                                   placeholder="Enter street name">
+                        </div>
+                        <div class="btn flex-1">
+                            <label for="house-number-7">House number</label>
+                            <input type="text" id="house-number-7" name="house-number-7"
+                                   placeholder="Enter house number">
+                        </div>
+                        <div class="btn flex-1">
+                            <label for="suffix-7">Suffix</label>
+                            <input type="text" id="suffix-7" name="suffix-7"
+                                   placeholder="Enter suffix">
+                        </div>
+                    </div>
+
+                    <div class="input-row">
+                        <div class="btn flex-1">
+                            <label for="postcode-7">Postal Code</label>
+                            <input type="text" id="postcode-7" name="postcode-7"
+                                   placeholder="Enter postal code">
+                        </div>
+                        <div class="btn flex-3">
+                            <label for="city-7">City</label>
+                            <input type="text" id="city-7" name="city-7" placeholder="Enter city">
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin: 2em 0;"></div>
+
+                <h1>Staff</h1>
+                <h4>Does your company have staff employed? Read the explanation.</h4>
+                <div class="checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="staff-yes-7" name="staff-7" value="true"
+                               disabled> Yes. Also fill in and submit the form ‘Notification of
+                        Payroll Taxes Employer’. Also fill in the form ‘Notification of Payroll
+                        Taxes Transfer of Activities’ and send it along if you have answered
+                        question 5a with No. You can download these forms from our website.
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="staff-no-7" name="staff-7" value="false" checked>
+                        No
+                    </label>
+                </div>
+
+                <div style="margin: 2em 0;"></div>
+
+                <div class="button-container">
+                    <button type="button" id="btn-left-7" class="btn-left">Previous</button>
+                    <button type="button" id="btn-right-7" class="btn-right">Continue</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const form = document.getElementById("form-7");
+        const inputs = form.querySelectorAll("input[type='text'], input[type='date']");
+        const progressBar = document.getElementById("progress-bar");
+        const progressText = document.getElementById("progress-text");
+
+        function updateProgress() {
+            const filledInputs = Array.from(inputs).filter(input => input.value.trim() !== "").length;
+            const totalInputs = inputs.length;
+            const progressIncrement = 12.5 / totalInputs;
+            const progressPercentage = 75 + Math.round(filledInputs * progressIncrement);
+            progressBar.style.width = progressPercentage + "%";
+            progressText.textContent = progressPercentage + "% Complete";
+        }
+
+        inputs.forEach(input => {
+            input.addEventListener("input", updateProgress);
+        });
+
+        updateProgress();
+
+        function getQueryParam(param) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(param);
+        }
+
+        const selectedLegalForm = getQueryParam('legalForm');
+
+        function fetchEntrepreneurFormData() {
+            const email = sessionStorage.getItem('logg'); // Assuming the email is stored in sessionStorage
+            return fetch(`./api/forms/entrepreneur?email=${email}`)
+                .then(response => response.json())
+                .catch(error => {
+                    console.error('Error fetching entrepreneur form data:', error);
+                    return {};
+                });
+        }
+
+        function prePopulateAddressFields(data) {
+            document.getElementById("street-name-7").value = data.streetname || "";
+            document.getElementById("house-number-7").value = data.housenum || "";
+            document.getElementById("suffix-7").value = data.suffix || "";
+            document.getElementById("postcode-7").value = data.postalcode || "";
+            document.getElementById("city-7").value = data.city || "";
+        }
+
+        document.getElementById('vat-address-business-7').addEventListener('change', function () {
+            if (this.checked) {
+                fetchEntrepreneurFormData().then(prePopulateAddressFields);
+            }
+        });
+
+        document.getElementById('btn-right-7').addEventListener('click', function () {
+            saveDetails('form-8.html', selectedLegalForm);
+        });
+
+        function saveDetails(targetUrl, legalForm) {
+            const supplyEU = document.querySelector("#supply-eu-no-7").checked;
+            const staff = document.querySelector("#staff-no-7").checked;
+
+            const turnover = document.getElementById("turnover-7").value;
+            const costs = document.getElementById("costs-7").value;
+            const clients = document.getElementById("clients-7").value;
+            const vatAddress = document.querySelector("input[name='vat-address-7']:checked") ? document.querySelector("input[name='vat-address-7']:checked").value : '';
+
+            let streetName = document.getElementById("street-name-7").value;
+            let houseNumber = document.getElementById("house-number-7").value;
+            let suffix = document.getElementById("suffix-7").value;
+            let postcode = document.getElementById("postcode-7").value;
+            let city = document.getElementById("city-7").value;
+            const logg = sessionStorage.getItem('logg');
+            const documents = Array.from(document.querySelectorAll("input[name='document-7']:checked")).map(checkbox => checkbox.value);
+
+            const body = `${encodeURIComponent("turnover")}=${encodeURIComponent(turnover)}&` +
+                `${encodeURIComponent("costs")}=${encodeURIComponent(costs)}&` +
+                `${encodeURIComponent("supplyEU")}=${encodeURIComponent(supplyEU)}&` +
+                `${encodeURIComponent("clients")}=${encodeURIComponent(clients)}&` +
+                `${encodeURIComponent("vatAddress")}=${encodeURIComponent(vatAddress)}&` +
+                `${encodeURIComponent("streetName")}=${encodeURIComponent(streetName)}&` +
+                `${encodeURIComponent("houseNumber")}=${encodeURIComponent(houseNumber)}&` +
+                `${encodeURIComponent("suffix")}=${encodeURIComponent(suffix)}&` +
+                `${encodeURIComponent("postalCode")}=${encodeURIComponent(postcode)}&` +
+                `${encodeURIComponent("city")}=${encodeURIComponent(city)}&` +
+                `${encodeURIComponent("staff")}=${encodeURIComponent(staff)}&` +
+                `${encodeURIComponent("studentEmail")}=${encodeURIComponent(logg)}`;
+
+            fetch('./api/forms/vat', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded'
+                },
+                body: body
+            })
+                .then(response => {
+                    if (response.ok) {
+                        alert('Form successfully saved');
+                        window.location.href = `${targetUrl}?legalForm=${encodeURIComponent(legalForm)}`;
+                    } else {
+                        return response.text().then(text => {
+                            throw new Error(text)
+                        });
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Form submission failed: ' + error.message);
+                });
+        }
+
+        if (selectedLegalForm) {
+            document.getElementById('btn-right-7').addEventListener('click', function () {
+                saveDetails('form-8.html', selectedLegalForm);
+
+            });
+        }
+    });
+
+    document.addEventListener('DOMContentLoaded', function () {
+        const supplyEUCheckboxes = document.querySelectorAll("input[name='supply-eu-7']");
+        const vatAddressCheckboxes = document.querySelectorAll("input[name='vat-address-7']");
+        const staffCheckboxes = document.querySelectorAll("input[name='staff-7']");
+        const addressFields = document.getElementById('address-fields');
+
+        supplyEUCheckboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', function () {
+                if (this.checked) {
+                    supplyEUCheckboxes.forEach(box => {
+                        if (box !== this) box.checked = false;
+                    });
+                }
+            });
+        });
+
+        vatAddressCheckboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', function () {
+                if (this.checked) {
+                    vatAddressCheckboxes.forEach(box => {
+                        if (box !== this) box.checked = false;
+                    });
+                    if(document.getElementById('vat-address-other-7').checked) {
+                        addressFields.style.display = 'block';
+                    } else {
+                        addressFields.style.display = 'none';
+                    }
+                }
+            });
+        });
+
+        staffCheckboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', function () {
+                if (this.checked) {
+                    staffCheckboxes.forEach(box => {
+                        if (box !== this) box.checked = false;
+                    });
+                }
+            });
+        });
+
+        document.getElementById("supply-eu-yes-7").disabled = true;
+        document.getElementById("supply-eu-no-7").checked = true;
+
+        document.getElementById("staff-yes-7").disabled = true;
+        document.getElementById("staff-no-7").checked = true;
+        document.getElementById("vat-address-tax-adviser-7").disabled = true;
+
+
+        addressFields.style.display = 'none';
+
+        function toggleAddressFields() {
+            const addressFields = document.getElementById('address-fields');
+            const otherAddressCheckbox = document.getElementById('vat-address-other-7');
+
+            if (otherAddressCheckbox.checked) {
+                addressFields.style.display = 'block';
+            } else {
+                addressFields.style.display = 'none';
+            }
+        }
+        toggleAddressFields();
+        document.getElementById('vat-address-other-7').addEventListener('change', toggleAddressFields);
+    });
+    document.getElementById('btn-left-7').addEventListener('click', function() {
+        window.location.href = 'form-6.html';
+    });
+</script>
+</body>
+</html>

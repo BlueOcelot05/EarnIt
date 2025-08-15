@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Partner Details Form</title>
+
+  <link rel="stylesheet" href="forms.css">
+  <link rel="stylesheet" href="navbar.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body.hidden {
+      visibility: hidden;
+    }
+  </style>
+  <script src="authCheck.js" defer></script>
+  <script src="navbar.js" defer></script>
+</head>
+
+<body class="hidden">
+<div id="navbar-placeholder"></div>
+<div class="main-cont">
+  <div class="profile-cont">
+    <div class="progress-text" id="progress-text">12.5% Complete</div>
+    <div class="progress-bar-container">
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
+    <h1>Partner Details</h1>
+
+    <form id="form-3">
+      <div class="input-details">
+        <div class="btn flex-1">
+          <label for="partner1-name-3">Name of partner 1</label>
+          <input type="text" id="partner1-name-3" name="partner1-name-3" placeholder="Enter name">
+        </div>
+
+        <div class="input-row">
+          <div class="btn flex-3">
+            <label for="street-name-3">Street name</label>
+            <input type="text" id="street-name-3" name="street-name-3" placeholder="Enter street name">
+          </div>
+          <div class="btn flex-1">
+            <label for="house-number-3">House number</label>
+            <input type="text" id="house-number-3" name="house-number-3" placeholder="Enter house number">
+          </div>
+          <div class="btn flex-1">
+            <label for="suffix-3">Suffix</label>
+            <input type="text" id="suffix-3" name="suffix-3" placeholder="Enter suffix">
+          </div>
+        </div>
+
+        <div class="input-row">
+          <div class="btn flex-1">
+            <label for="postcode-3">Postal Code</label>
+            <input type="text" id="postcode-3" name="postcode-3" placeholder="Enter postal code">
+          </div>
+          <div class="btn flex-3">
+            <label for="city-3">City</label>
+            <input type="text" id="city-3" name="city-3" placeholder="Enter city">
+          </div>
+        </div>
+
+        <div class="btn flex-1">
+          <label for="telephone-number-3">Telephone Number</label>
+          <input type="text" id="telephone-number-3" name="telephone-number-3" placeholder="Enter telephone number">
+        </div>
+
+        <div class="btn flex-1">
+          <label for="dob-3">Date of birth</label>
+          <input type="date" id="dob-3" name="dob-3">
+        </div>
+
+        <div class="btn flex-1">
+          <label for="bsn-3">Citizen service number (BSN)</label>
+          <input type="text" id="bsn-3" name="bsn-3" placeholder="Enter BSN">
+        </div>
+
+        <div style="margin: 2em 0;"></div> <!-- Adding larger space between sections -->
+
+        <div class="btn flex-1">
+          <label for="partner2-name-3">Name of partner 2</label>
+          <input type="text" id="partner2-name-3" name="partner2-name-3" placeholder="Enter name">
+        </div>
+
+        <div class="input-row">
+          <div class="btn flex-3">
+            <label for="street-name-3-2">Street name</label>
+            <input type="text" id="street-name-3-2" name="street-name-3" placeholder="Enter street name">
+          </div>
+          <div class="btn flex-1">
+            <label for="house-number-3-2">House number</label>
+            <input type="text" id="house-number-3-2" name="house-number-3" placeholder="Enter house number">
+          </div>
+          <div class="btn flex-1">
+            <label for="suffix-3-2">Suffix</label>
+            <input type="text" id="suffix-3-2" name="suffix-3" placeholder="Enter suffix">
+          </div>
+        </div>
+
+        <div class="input-row">
+          <div class="btn flex-1">
+            <label for="postcode-3-2">Postal Code</label>
+            <input type="text" id="postcode-3-2" name="postcode-3" placeholder="Enter postal code">
+          </div>
+          <div class="btn flex-3">
+            <label for="city-3-2">City</label>
+            <input type="text" id="city-3-2" name="city-3" placeholder="Enter city">
+          </div>
+        </div>
+
+        <div class="btn flex-1">
+          <label for="telephone-number-3-2">Telephone Number</label>
+          <input type="text" id="telephone-number-3-2" name="telephone-number-3" placeholder="Enter telephone number">
+        </div>
+
+        <div class="btn flex-1">
+          <label for="dob-3-2">Date of birth</label>
+          <input type="date" id="dob-3-2" name="dob-3">
+        </div>
+
+        <div class="btn flex-1">
+          <label for="bsn-3-2">Citizen service number (BSN)</label>
+          <input type="text" id="bsn-3-2" name="bsn-3" placeholder="Enter BSN">
+        </div>
+
+        <div class="button-container">
+          <button type="button" class="btn-left">Previous</button>
+          <button type="button" id="btn-right-3" class="btn-right">Continue</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const form = document.getElementById("form-3");
+    const inputs = form.querySelectorAll("input[type='text'], input[type='date']");
+    const progressBar = document.getElementById("progress-bar");
+    const progressText = document.getElementById("progress-text");
+
+    function updateProgress() {
+      const filledInputs = Array.from(inputs).filter(input => input.value.trim() !== "").length;
+      const totalInputs = inputs.length;
+      const progressIncrement = 12.5 / totalInputs;
+      const progressPercentage = 24 + Math.round(filledInputs * progressIncrement);
+      progressBar.style.width = progressPercentage + "%";
+      progressText.textContent = progressPercentage + "% Complete";
+    }
+
+    inputs.forEach(input => {
+      input.addEventListener("input", updateProgress);
+    });
+
+    updateProgress();
+
+    function getQueryParam(param) {
+      const urlParams = new URLSearchParams(window.location.search);
+      return urlParams.get(param);
+    }
+
+    const selectedLegalForm = getQueryParam('legalForm');
+
+    if (selectedLegalForm) {
+      document.getElementById('btn-right-3').addEventListener('click', function() {
+        let nextForm = '';
+        if (selectedLegalForm === 'sole-proprietorship' || selectedLegalForm === 'silent-partnership') {
+          nextForm = 'form-4.html';
+        } else if (selectedLegalForm === 'informal-association') {
+          nextForm = 'form-5.html';
+        } else if (selectedLegalForm === 'open-joint-account') {
+          nextForm = 'form-6.html';
+        }
+        saveDetails(nextForm, selectedLegalForm);
+      });
+    }
+
+    function saveDetails(targetUrl, legalForm) {
+      const partner2Name = document.getElementById("partner2-name-3").value;
+      const streetName2 = document.getElementById("street-name-3-2").value;
+      const houseNumber2 = document.getElementById("house-number-3-2").value;
+      const suffix2 = document.getElementById("suffix-3-2").value;
+      const postcode2 = document.getElementById("postcode-3-2").value;
+      const city2 = document.getElementById("city-3-2").value;
+      const telephoneNumber2 = document.getElementById("telephone-number-3-2").value;
+      const dob2 = document.getElementById("dob-3-2").value;
+      const bsn2 = document.getElementById("bsn-3-2").value;
+
+      const body = `${encodeURIComponent("name")}=${encodeURIComponent(partner2Name)}&` +
+              `${encodeURIComponent("streetName")}=${encodeURIComponent(streetName2)}&` +
+              `${encodeURIComponent("houseNumber")}=${encodeURIComponent(houseNumber2)}&` +
+              `${encodeURIComponent("suffix")}=${encodeURIComponent(suffix2)}&` +
+              `${encodeURIComponent("postalCode")}=${encodeURIComponent(postcode2)}&` +
+              `${encodeURIComponent("city")}=${encodeURIComponent(city2)}&` +
+              `${encodeURIComponent("phoneNumber")}=${encodeURIComponent(telephoneNumber2)}&` +
+              `${encodeURIComponent("birthDate")}=${encodeURIComponent(dob2)}&` +
+              `${encodeURIComponent("bsn")}=${encodeURIComponent(bsn2)}`;
+
+      fetch('./api/forms/partnerdetails', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded'
+        },
+        body: body
+      })
+              .then(response => {
+                if (response.ok) {
+                  alert('Form successfully saved');
+                  window.location.href = `${targetUrl}?legalForm=${encodeURIComponent(legalForm)}`;
+                } else {
+                  return response.text().then(text => { throw new Error(text) });
+                }
+              })
+              .catch(error => {
+                console.error('Error:', error);
+                alert('Form submission failed: ' + error.message);
+              });
+    }
+  });
+</script>
+</body>
+</html>

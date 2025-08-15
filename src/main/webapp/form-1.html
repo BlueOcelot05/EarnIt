@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Details Form</title>
+
+    <link rel="stylesheet" href="forms.css">
+    <link rel="stylesheet" href="navbar.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body.hidden {
+            visibility: hidden;
+        }
+    </style>
+    <script src="authCheck.js" defer></script>
+    <script src="navbar.js" defer></script>
+    <script src="authCheck.js" defer></script>
+
+</head>
+
+<body class="hidden">
+<div id="navbar-placeholder"></div>
+<div class="main-cont">
+    <div class="profile-cont">
+        <div class="progress-text" id="progress-text">0% Complete</div>
+        <div class="progress-bar-container">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+        <h1>Details of the company</h1>
+
+        <form id="form-1">
+            <div class="input-details">
+                <div class="btn flex-1">
+                    <label for="trade-name-1">Trade name. Please state the name under which your company is known.</label>
+                    <input type="text" id="trade-name-1" name="trade-name-1" placeholder="Enter trade name">
+                </div>
+
+                <div class="input-row">
+                    <div class="btn flex-3">
+                        <label for="business-street-name-1">Business Street name</label>
+                        <input type="text" id="business-street-name-1" name="business-street-name-1" placeholder="Enter street name">
+                    </div>
+                    <div class="btn flex-1">
+                        <label for="business-house-number-1">House number</label>
+                        <input type="text" id="business-house-number-1" name="business-house-number-1" placeholder="Enter house number">
+                    </div>
+                    <div class="btn flex-1">
+                        <label for="business-suffix-1">Suffix</label>
+                        <input type="text" id="business-suffix-1" name="business-suffix-1" placeholder="Enter suffix">
+                    </div>
+                </div>
+
+                <div class="input-row">
+                    <div class="btn flex-1">
+                        <label for="business-postcode-1">Postal Code</label>
+                        <input type="text" id="business-postcode-1" name="business-postcode-1" placeholder="Enter postal code">
+                    </div>
+                    <div class="btn flex-3">
+                        <label for="business-city-1">City</label>
+                        <input type="text" id="business-city-1" name="business-city-1" placeholder="Enter city">
+                    </div>
+                </div>
+
+                <div class="btn flex-1">
+                    <label for="company-start-date-1">Company start date</label>
+                    <input type="date" id="company-start-date-1" name="company-start-date-1">
+                </div>
+
+                <div class="btn flex-1">
+                    <label for="company-phone-number-1">Company phone number</label>
+                    <input type="text" id="company-phone-number-1" name="company-phone-number-1" placeholder="Enter company phone number">
+                </div>
+
+                <div class="btn flex-1">
+                    <label for="company-website-1">Company website</label>
+                    <input type="text" id="company-website-1" name="company-website-1" placeholder="Enter company website">
+                </div>
+
+                <div style="margin: 2em 0;"></div>
+
+                <h1>Legal form</h1>
+                <h4>What is the legal form of the company? Read the explanation</h4>
+
+                <div class="checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="legal-form-sole-proprietorship-1" name="legal-form-1" value="sole-proprietorship" checked> Sole proprietorship. Complete question 3 and skip question 4.
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="legal-form-silent-partnership-1" name="legal-form-1" value="silent-partnership" disabled> Silent partnership without a company. Continue with question 4.
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="legal-form-informal-association-1" name="legal-form-1" value="informal-association" disabled> Informal association. Continue with question 5.
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="legal-form-open-joint-account-1" name="legal-form-1" value="open-joint-account" disabled> Open joint account fund. Continue to answer only questions 5, 8, 9, 10 and 11. Also complete the form ‘Application for Open fund for joint account’. This form can be from our website. Read the explanatory notes.
+                    </label>
+                </div>
+                <div class="comment-container">
+                    <label for="comment">Comment</label>
+                    <textarea class="textarea-large" id="comment"  readonly></textarea>
+                </div>
+                <div class="button-container">
+                    <button type="button" id="btn-left" class="btn-left">Previous</button>
+                    <button type="button" id="btn-right" class="btn-right">Continue</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+<script>
+    // Script for progress bar
+    document.addEventListener("DOMContentLoaded",  () => {
+        const logg = sessionStorage.getItem('logg');
+        console.log(logg)
+      if (logg){
+          getcomment(logg)
+      }
+
+        const form = document.getElementById("form-1");
+        const inputs = form.querySelectorAll("input[type='text'], input[type='date'], input[type='checkbox']");
+        const checkboxes = form.querySelectorAll("input[type='checkbox'][name='legal-form-1']");
+        const progressBar = document.getElementById("progress-bar");
+        const progressText = document.getElementById("progress-text");
+        console.log(log)
+        if (log){fetchFormData()}
+
+            checkboxes.forEach((checkbox, index) => {
+                if (index !== 0) {
+                    checkbox.disabled = true;
+                }
+            });
+        async function fetchFormData() {
+
+            try {
+                const response = await fetch('./api/getforms', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded'
+                    },
+                    body: `email=${encodeURIComponent(logg)}`});
+
+                if (!response.ok) throw new Error('Network response was not ok');
+                const data = await response.json();
+                console.log(data)
+                populateForm(data);
+                updateProgress();
+            } catch (error) {
+                console.error('Error fetching form data:', error);
+            }
+        }
+
+        function updateProgress() {
+            let filledInputs = Array.from(inputs).filter(input => {
+                if (input.type === 'checkbox') {
+                    return Array.from(checkboxes).some(checkbox => checkbox.checked);
+                }
+                return input.value.trim() !== "";
+            }).length;
+
+            // Only count the checkbox group once
+            if (Array.from(checkboxes).some(checkbox => checkbox.checked)) {
+                filledInputs += 1 - checkboxes.length;
+            }
+
+            const totalInputs = inputs.length - checkboxes.length + 1;
+            const progressPercentage = Math.round((filledInputs / totalInputs) * 12.5);
+            progressBar.style.width = progressPercentage + "%";
+            progressText.textContent = progressPercentage + "% Complete";
+        }
+
+        inputs.forEach(input => {
+            input.addEventListener("input", updateProgress);
+            input.addEventListener("change", updateProgress);
+        });
+
+        updateProgress();
+    });
+    function saveSelections() {
+        let selections = {
+            option1: document.getElementById('legal-form-sole-proprietorship-1').checked,
+            option2: document.getElementById('legal-form-silent-partnership-1').checked,
+            option3: document.getElementById('legal-form-informal-association-1').checked,
+            option4: document.getElementById('legal-form-open-joint-account-1').checked
+        };
+        localStorage.setItem('selections', JSON.stringify(selections));
+    }
+
+    function navigateBasedOnSelection(event) {
+        event.preventDefault();
+        saveSelections();
+
+        const selectedOption = document.querySelector('input[name="legal-form-1"]:checked');
+        if (selectedOption) {
+            const selectedValue = selectedOption.value;
+            let targetUrl = '';
+
+            if (selectedValue === 'sole-proprietorship') {
+                targetUrl = 'form-2.html';
+            } else if (selectedValue === 'silent-partnership') {
+                targetUrl = 'form-3.html';
+            } else if (selectedValue === 'informal-association' || selectedValue === 'open-joint-account') {
+                targetUrl = 'form-4.html';
+            }
+
+            saveDetails(targetUrl, selectedValue);
+        } else {
+            alert('Please select a legal form to continue.');
+        }
+    }
+
+    function saveDetails(targetUrl, legalForm) {
+        const businessName = document.getElementById("trade-name-1").value;
+        const streetName = document.getElementById("business-street-name-1").value;
+        const postCode = document.getElementById("business-postcode-1").value;
+        const city = document.getElementById("business-city-1").value;
+        const houseNumber = document.getElementById("business-house-number-1").value;
+        const startDate = document.getElementById("company-start-date-1").value;
+        const adressuffix = document.getElementById("business-suffix-1").value;
+        const companyphone = document.getElementById("company-phone-number-1").value;
+        const website = document.getElementById("company-website-1").value;
+        const logg=sessionStorage.getItem("logg")
+        const body = `${encodeURIComponent("businessName")}=${encodeURIComponent(businessName)}&` +
+            `${encodeURIComponent("streetName")}=${encodeURIComponent(streetName)}&` +
+            `${encodeURIComponent("houseNumber")}=${encodeURIComponent(houseNumber)}&` +
+            `${encodeURIComponent("adressuffix")}=${encodeURIComponent(adressuffix)}&` +
+            `${encodeURIComponent("postCode")}=${encodeURIComponent(postCode)}&` +
+            `${encodeURIComponent("city")}=${encodeURIComponent(city)}&` +
+            `${encodeURIComponent("startDate")}=${encodeURIComponent(startDate)}&` +
+            `${encodeURIComponent("companyphone")}=${encodeURIComponent(companyphone)}&` +
+            `${encodeURIComponent("website")}=${encodeURIComponent(website)}&` +
+            `${encodeURIComponent("studentEmail")}=${encodeURIComponent(logg)}`;
+
+        fetch('./api/forms/employment', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded'
+            },
+            body: body
+        })
+            .then(response => {
+                if (response.ok) {
+                    alert('Form successfully saved');
+                    window.location.href = `${targetUrl}?legalForm=${encodeURIComponent(legalForm)}`;
+                } else {
+                    return response.text().then(text => { throw new Error(text) });
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Form submission failed: ' + error.message);
+            });
+    }
+
+    document.getElementById('btn-right').addEventListener('click', navigateBasedOnSelection);
+    document.getElementById('btn-left').addEventListener('click', function() {
+        window.location.href = 'dashboard.html';
+    });
+    async function getcomment(email){
+        try {
+            const response = await fetch('./api/comments/employment', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded'
+                },
+                body: `email=${encodeURIComponent(email)}`
+            });
+
+            if (response.ok) {
+                const data = await response.text()
+                console.log(data)
+                document.getElementById('comment').value = data;
+            }
+        } catch (error) {
+            console.error('Error fetching form data:', error);
+        }
+    }
+</script>
+
+<!--<script>-->
+<!--    //script for getEmploymentForm()-->
+<!--    document.addEventListener('DOMContentLoaded', function () {-->
+<!--        // Function to fetch form data and populate the form-->
+<!--       -->
+
+<!--        // Function to populate the form with fetched data-->
+<!--        function populateForm(data) {-->
+<!--            document.getElementById("trade-name-1").value = data.businessName || '';-->
+<!--            document.getElementById("business-street-name-1").value = data.streetName || '';-->
+<!--            document.getElementById("business-postcode-1").value = data.postCode || '';-->
+<!--            document.getElementById("business-city-1").value = data.city || '';-->
+<!--            document.getElementById("business-house-number-1").value = data.houseNumber || '';-->
+<!--            document.getElementById("business-suffix-1").value = data.suffix || '';-->
+<!--            document.getElementById("company-start-date-1").value = data.startDate || '';-->
+<!--            document.getElementById("company-phone-number-1").value = data.phoneNumber || '';-->
+<!--            document.getElementById("company-website-1").value = data.website || '';-->
+
+<!--            // Check the appropriate checkbox based on the fetched data-->
+<!--            const legalForm = data.legalForm;-->
+<!--            if (legalForm) {-->
+<!--                document.getElementById(`legal-form-${legalForm}-1`).checked = true;-->
+<!--            }-->
+
+<!--            updateProgress();-->
+<!--        }-->
+
+<!--        // Fetch form data on page load-->
+<!--        // Replace with the actual email-->
+<!--    });-->
+
+<!--</script>-->
+
+</body>
+</html>

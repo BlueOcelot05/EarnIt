@@ -1,0 +1,290 @@
+/* public/styles.css */
+body {
+    font-family: Arial, sans-serif;
+    /*margin: 0;*/
+    /*padding: 0;*/
+    background-color: #f9f9f9;
+    margin: 1.5em 0;
+    padding: 0 6%;
+}
+
+/*.dashboard-container {*/
+/*    display: grid;*/
+/*    grid-template-columns: 2fr 1fr;*/
+/*    gap: 20px;*/
+/*    padding: 20px;*/
+/*}*/
+
+/*.left-column {*/
+/*    grid-row: 1 / span 2;*/
+/*}*/
+
+/*.right-column {*/
+/*    display: grid;*/
+/*    grid-template-rows: 1fr 1fr;*/
+/*    gap: 20px;*/
+/*}*/
+
+/*.monthly-income, .taxes-due, .notifications-section {*/
+/*    background-color: white;*/
+/*    padding: 20px;*/
+/*    border-radius: 8px;*/
+/*    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);*/
+/*}*/
+
+/*.income-amount {*/
+/*    font-size: 2em;*/
+/*    margin-top: 10px;*/
+/*}*/
+
+/*.income-percentage {*/
+/*    font-size: 1.5em;*/
+/*    color: #999;*/
+/*}*/
+
+/*.income-overview {*/
+/*    width: 100%; !* Ensure the parent container is full width *!*/
+/*    padding: 20px;*/
+/*    background-color: white;*/
+/*    border-radius: 8px;*/
+/*    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);*/
+/*    margin-bottom: 20px; !* Optional for spacing *!*/
+/*}*/
+
+/*canvas {*/
+/*    width: 100% !important; !* Important to override any default styles *!*/
+/*    max-width: 100%; !* Ensures it doesn't overflow its container *!*/
+/*    height: auto !important; !* Adjust height to maintain aspect ratio based on width *!*/
+/*}*/
+
+/*.income-bar-chart {*/
+/*    width: 100%; !* Full width for the chart container *!*/
+/*    height: auto; !* Maintain aspect ratio *!*/
+/*    background-color: #eaeaea;*/
+/*}*/
+
+/*button.file-taxes-button {*/
+/*    padding: 10px 20px;*/
+/*    background-color: #007bff;*/
+/*    color: white;*/
+/*    border: none;*/
+/*    border-radius: 5px;*/
+/*    cursor: pointer;*/
+/*}*/
+
+/*.notifications-section {*/
+/*    grid-column: 1 / -1; !* Span across all columns available *!*/
+/*    margin-top: 20px;*/
+/*}*/
+
+/*.notification {*/
+/*    background-color: #f9f9f9;*/
+/*    padding: 10px;*/
+/*    border-radius: 5px;*/
+/*    margin-bottom: 10px;*/
+/*}*/
+
+/*.notification-date {*/
+/*    display: block;*/
+/*    text-align: right;*/
+/*    color: #666;*/
+/*    margin-top: 5px;*/
+/*}*/
+
+/*.view-all-notifications {*/
+/*    display: block;*/
+/*    margin-top: 10px;*/
+/*    text-align: right;*/
+/*    color: #007bff;*/
+/*    text-decoration: none;*/
+/*}*/
+
+/* Additional styles for login and register pages */
+.form-container {
+    max-width: 400px;
+    margin: 80px auto;
+    padding: 30px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.form-container h1 {
+    margin-bottom: 20px;
+    font-size: 1.5em;
+    color: #333;
+}
+
+.form-container form {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.form-container label {
+    text-align: left;
+    margin-bottom: 5px;
+    color: #333;
+}
+
+.form-container input {
+    margin-bottom: 20px;
+    padding: 12px 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1em;
+}
+
+.form-container .terms {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    font-size: 0.9em;
+    text-align: left;
+}
+
+.form-container .terms input {
+    margin-right: 10px;
+}
+
+
+iframe{
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    resize: vertical; /* Allow vertical resizing */
+}
+
+/*kk*/
+.form-container .submit-button {
+    background-color: black;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.3s;
+}
+.incomeForm{
+    justify-content: center;
+}
+
+.form-container .submit-button:hover {
+    background-color: #333;
+}
+
+.form-container p {
+    margin-top: 20px;
+    font-size: 0.9em;
+    color: #666;
+}
+
+.form-container p a {
+    text-decoration: none;
+    color: #007bff;
+    transition: color 0.3s;
+}
+
+.form-container p a:hover {
+    color: #0056b3;
+}
+
+.notification-card.expanded, .notification-card {
+    margin: 20px 100px;
+    padding: 30px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 12px 12px 12px rgba(0, 0, 0, 0.1);
+
+}
+
+.notification-review-button {
+    background-color: #f0efed;
+    color: black;
+    border: none;
+    padding: 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.3s;
+}
+
+.notification-title, .income-title {
+    padding: 40px 100px;
+}
+
+#company-submit {
+    background-color: black;
+}
+
+.form-part1, .form-part2, .form-part3 {
+    margin: 20px 100px;
+    padding: 30px;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    /*box-shadow: 12px 12px 12px rgba(0, 0, 0, 0.1);*/
+    display: flex;
+    justify-content: space-evenly;
+    align-items: stretch;
+    flex-direction: column;
+
+}
+
+.input-div {
+    text-align: right;
+}
+
+.income-button {
+    background-color: black;
+    color: white;
+    border: solid;
+    padding: 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.3s;
+    max-width: 300px;
+
+}
+
+
+
+.income-form-container {
+
+    margin: 80px auto;
+    padding: 30px;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    display: flex;
+    justify-content: stretch;
+    flex-direction: column;
+    box-shadow: 12px 12px 12px rgba(0, 0, 0, 0.1);
+}
+
+.income-form-container h1 {
+    margin-bottom: 20px;
+    font-size: 1.5em;
+    color: #333;
+}
+
+
+.income-form-container label {
+    margin-bottom: 5px;
+    color: #333;
+    align-self: baseline;
+}
+
+.income-form-container input {
+    margin-bottom: 20px;
+    margin-top: 20px;
+    margin-left: 20px;
+    padding: 12px 30px;
+    border: 1px solid black;
+    border-radius: 5px;
+    font-size: 1em;
+    max-width: 45%;
+}

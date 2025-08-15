@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nature of the Company</title>
+
+  <link rel="stylesheet" href="forms.css">
+  <link rel="stylesheet" href="navbar.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body.hidden {
+      visibility: hidden;
+    }
+  </style>
+  <script src="authCheck.js" defer></script>
+  <script src="navbar.js" defer></script>
+
+</head>
+
+<body class="hidden">
+<div id="navbar-placeholder"></div>
+<div class="main-cont">
+  <div class="profile-cont">
+    <div class="progress-text" id="progress-text">62% Complete</div>
+    <div class="progress-bar-container">
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
+    <h1>Nature of the company</h1>
+
+    <form id="form-6">
+      <div class="input-details">
+        <div class="btn flex-1">
+          <h4>What are the activities? Describe as fully as possible the activities of the enterprise. Also state which goods and services the company provides. Read the explanation.</h4>
+          <textarea id="activities-6" name="activities-6" rows="10" placeholder="Describe the activities of the company" class="textarea-large"></textarea>
+        </div>
+
+        <div class="button-container">
+          <button type="button" id="btn-left-6" class="btn-left">Previous</button>
+          <button type="button" id="btn-right-6" class="btn-right">Continue</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const form = document.getElementById("form-6");
+    const textarea = form.querySelector("textarea");
+    const progressBar = document.getElementById("progress-bar");
+    const progressText = document.getElementById("progress-text");
+
+    function updateProgress() {
+      const filledInputs = textarea.value.trim() !== "" ? 1 : 0;
+      const totalInputs = 1;
+      const progressIncrement = 12.5 / totalInputs;
+      const progressPercentage = 62 + Math.round(filledInputs * progressIncrement);
+      progressBar.style.width = progressPercentage + "%";
+      progressText.textContent = progressPercentage + "% Complete";
+    }
+
+    textarea.addEventListener("input", updateProgress);
+
+    updateProgress(); // Initialize progress on load
+
+    function getQueryParam(param) {
+      const urlParams = new URLSearchParams(window.location.search);
+      return urlParams.get(param);
+    }
+
+    const selectedLegalForm = getQueryParam('legalForm');
+
+    async function saveDetails(targetUrl, legalForm) {
+      const description = document.getElementById("activities-6").value;
+      const logg = sessionStorage.getItem('logg');
+      const body = `${encodeURIComponent("description")}=${encodeURIComponent(description)}&` +
+                   `${encodeURIComponent("studentEmail")}=${encodeURIComponent(logg)}`;
+      try {
+        const response = await fetch('./api/forms/natureofcompany', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/x-www-form-urlencoded'
+          },
+          body: body
+        });
+
+        if (response.ok) {
+          alert('Form successfully saved');
+          window.location.href = `${targetUrl}?legalForm=${encodeURIComponent(legalForm)}`;
+        } else {
+          const text = await response.text();
+          throw new Error(text);
+        }
+      } catch (error) {
+        console.error('Error:', error);
+        alert('Form submission failed: ' + error.message);
+      }
+    }
+
+    if (selectedLegalForm) {
+      document.getElementById('btn-right-6').addEventListener('click', function(event) {
+        event.preventDefault();
+        saveDetails('form-7.html', selectedLegalForm);
+      });
+    }
+  });
+  document.getElementById('btn-left-6').addEventListener('click', function() {
+    window.location.href = 'form-2.html';
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Log In Portal</title>
+
+    <link rel="stylesheet" href="login-register.css">
+    <link rel="stylesheet" href="navbar.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="tax-filings.js" defer></script>
+    <script src="navbar.js" defer></script>
+</head>
+
+<body>
+    <div id="navbar-placeholder"></div>
+    <div class="main-cont">
+        <div class="left-cont">
+            <img src="images/img_phone.webp" alt="Phones Image">
+        </div>
+        <div class="right-cont">
+            <h1>Staff log in portal</h1>
+            <form onsubmit="return adminlog(event)">
+                <div class="input-details">
+
+                    <div class="btn">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="Enter Email">
+                    </div>
+
+                    <div class="btn">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" placeholder="Enter password">
+                    </div>
+
+                </div>
+                <div class="login-row">
+                    <button type="submit" class="login-btn">
+                        Log in
+                        <img src="images/arrow_right-white.svg" alt="Arrow" class="arrow-icon-white">
+                    </button>
+                </div>
+            </form>
+            <p class="regular-login">
+                Regular user?
+                <a href="#">
+                    Go to log in
+                    <img src="images/arrow_right-gray.svg" alt="Arrow" class="arrow-icon-gray">
+                </a>
+            </p>
+        </div>
+    </div>
+</body>
+<script>
+
+    async function adminlog(event) {
+        event.preventDefault();
+
+        // console.log('Form submission prevented');
+
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+
+        console.log('Email:', email);
+        console.log('Password:', password);
+
+        try {
+            const response = await fetch('./api/admin/login', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded'
+                },
+                body: `email=${encodeURIComponent(email)}&password=${encodeURIComponent(password)}`
+            });
+
+            console.log('Response status:', response.status);
+
+            if (response.ok) {
+                const result = await response.json();
+                console.log('Response data:', result);
+                if (result) {
+                    alert('Login successful');
+
+
+                    sessionStorage.setItem('adminlog', email);
+                    // updateNavbar(true);
+                    window.location.href="staff-view.html";
+
+                } else {
+                    alert('Invalid email or password');
+                }
+            } else {
+                alert('Error logging in: ' + response.statusText);
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            alert('Login failed: ' + error.message);
+        }
+
+        // document.addEventListener("DOMContentLoaded", function () {
+        //     const log = sessionStorage.getItem("adminlog");
+        //     if (log) {
+        //         window.location.href = 'staff-view.html';
+        //     }
+        // });
+    }
+</script>
+</html>

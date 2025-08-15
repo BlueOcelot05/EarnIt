@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log in</title>
+
+    <link rel="stylesheet" href="login-register.css">
+    <link rel="stylesheet" href="navbar.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+    <script src="navbar.js" defer></script>
+</head>
+
+<body>
+<div id="navbar-placeholder"></div>
+<div class="main-cont">
+    <div class="left-cont">
+        <img src="images/img_phone.webp" alt="Phones Image">
+    </div>
+    <div class="right-cont">
+        <h1>Hi, Welcome Back!</h1>
+        <form id="login-form" onsubmit="return loginuser(event)">
+            <div class="input-details">
+                <div class="btn">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="Enter Email" required>
+                </div>
+                <div class="btn">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Enter password" required>
+                </div>
+            </div>
+            <div class="login-row">
+                <button type="submit" class="login-btn">
+                    Log in
+                    <img src="images/arrow_right-white.svg" alt="Arrow" class="arrow-icon-white">
+                </button>
+            </div>
+        </form>
+        <p class="regular-login">
+            Not yet registered?
+            <a href="#">
+                Register instead
+                <img src="images/arrow_right-gray.svg" alt="Arrow" class="arrow-icon-gray">
+            </a>
+        </p>
+    </div>
+</div>
+
+<script>
+
+    async function loginuser(event) {
+        event.preventDefault();
+
+        // console.log('Form submission prevented');
+
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+
+        console.log('Email:', email);
+        console.log('Password:', password);
+
+        try {
+            const response = await fetch('./api/login', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded'
+                },
+                body: `email=${encodeURIComponent(email)}&password=${encodeURIComponent(password)}`
+            });
+
+            console.log('Response status:', response.status);
+
+            if (response.ok) {
+                const result = await response.json();
+                console.log('Response data:', result);
+                if (result) {
+                    alert('Login successful');
+
+                    sessionStorage.setItem('logg', email);
+                    updateNavbar(true);
+                    window.location.href="dashboard.html";
+
+                } else {
+                    alert('Invalid email or password');
+                }
+            } else {
+                alert('Error logging in: ' + response.statusText);
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            alert('Login failed: ' + error.message);
+        }
+    }
+</script>
+</body>
+</html>

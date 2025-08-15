@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+
+    <link rel="stylesheet" href="login-register.css">
+    <link rel="stylesheet" href="navbar.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+    <script src="navbar.js" defer></script>
+</head>
+
+<body>
+<div id="navbar-placeholder"></div>
+<div class="main-cont">
+    <div class="left-cont">
+        <img src="images/img_phone.webp" alt="Phones Image">
+    </div>
+    <div class="right-cont">
+        <form id="register-form" onsubmit="return createUser(event)">
+            <div class="input-details">
+
+                <div class="btn">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" placeholder="Enter your name" required>
+                </div>
+
+                <div class="btn">
+                    <label for="name">Surname</label>
+                    <input type="text" id="surname" name="surname" placeholder="Enter your surname" required>
+                </div>
+
+                <div class="btn">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="Enter Email" required>
+                </div>
+
+                <div class="btn">
+                    <label for="password">Create Password</label>
+                    <input type="password" id="password" name="password"
+                           placeholder="Create a new password" required>
+                </div>
+
+                <div class="btn">
+                    <label for="confirm-password">Confirm Password</label>
+                    <input type="password" id="confirm-password" name="confirmPassword"
+                           placeholder="Repeat password" required>
+                </div>
+
+                <div class="btn agreement">
+                    <input type="checkbox" id="terms" name="terms" required>
+                    <label for="terms" class="terms-label">
+                        By signing up, you agree to our <a href="#">Terms of Service</a> and <a
+                            href="#">Privacy Policy</a>, including our practices on data handling
+                        and protection.
+                    </label>
+                </div>
+
+            </div>
+            <div class="login-row">
+                <button type="submit" class="login-btn" id="register-button">
+                    Register
+                    <img src="images/arrow_right-white.svg" alt="Arrow" class="arrow-icon-white">
+                </button>
+            </div>
+        </form>
+        <p class="regular-login">
+            Already have an account?
+            <a href="#">
+                Log in
+                <img src="images/arrow_right-gray.svg" alt="Arrow" class="arrow-icon-gray">
+            </a>
+        </p>
+    </div>
+</div>
+</body>
+
+<script>
+
+    const commonPasswords = new Set([
+        "password"
+    ]);
+
+    // document.getElementById('register-form').addEventListener('submit', createUser);
+
+    function sanitizeInput(input) {
+        const div = document.createElement('div');
+        div.textContent = input;
+        return div.innerHTML;
+    }
+
+    function isValidName(name) {
+        return /^[a-zA-Z]+$/.test(name);
+    }
+
+    function isValidPassword(password) {
+        if (password.length < 8) return false;
+        if (!/[A-Z]/.test(password)) return false;
+        if (!/[a-z]/.test(password)) return false;
+        if (!/[0-9!@#\$%\^&\*]/.test(password)) return false;
+        if (commonPasswords.has(password.toLowerCase())) return false;
+        if (/1234|12345|123456|1234567|12345678|123456789|qwerty|password|admin|letmein|welcome|monkey|abc123/i.test(password)) return false;
+        return true;
+    }
+
+    async function createUser(event) {
+        event.preventDefault();
+
+        // console.log('Form submission prevented');
+
+        const name = sanitizeInput(document.getElementById('name').value);
+        const surname = sanitizeInput(document.getElementById('surname').value);
+        const email = sanitizeInput(document.getElementById('email').value);
+        const password = sanitizeInput(document.getElementById('password').value);
+        const confirmPassword = sanitizeInput(document.getElementById('confirm-password').value);
+
+        if (!isValidName(name)) {
+            alert('Invalid name. Only letters are allowed.');
+            return;
+        }
+
+        if (!isValidName(surname)) {
+            alert('Invalid surname. Only letters are allowed.');
+            return;
+        }
+
+        if (!isValidPassword(password)) {
+            alert('Invalid password. Password must be at least 8 characters long, contain an uppercase letter, a lowercase letter, and a number or special character, and not contain common patterns or words.');
+            return;
+        }
+
+        if (password !== confirmPassword) {
+            alert('Passwords do not match.');
+            return;
+        }
+
+        // console.log('Email:', email);
+        try {
+            const response = await fetch('./api/register', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded'
+                },
+                body: `name=${encodeURIComponent(name)}&surname=${encodeURIComponent(surname)}&email=${encodeURIComponent(email)}&password=${encodeURIComponent(password)}`
+            });
+
+            // console.log('Response status:', response.status);
+
+            if (response.ok) {
+                const result = await response.json();
+                if (result.status === 'success') {
+                    sessionStorage.setItem('logg', email);
+                    window.location.href = "sign-up-form.html";
+                } else if (result.status === 'failure') {
+                    alert('Email is already taken');
+                } else {
+                    alert('Registration failed.');
+                }
+            } else {
+                alert('Error logging in: ' + response.statusText);
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            alert('Login failed: ' + error.message);
+        }
+    }
+</script>
+</html>

@@ -1,0 +1,278 @@
+
+
+/** {*/
+/*    box-sizing: border-box;*/
+/*}*/
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f4f4f4;
+    color: #333;
+    margin: 1.5em 0;
+    padding: 0 6%;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background-color: #fff;
+    border-bottom: 1px solid #ccc;
+}
+
+header .logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/*header nav a {*/
+/*    margin-left: 20px;*/
+/*    text-decoration: none;*/
+/*    color: #333;*/
+/*}*/
+
+/*header nav .notification-count {*/
+/*    background-color: red;*/
+/*    color: #fff;*/
+/*    border-radius: 50%;*/
+/*    padding: 2px 6px;*/
+/*}*/
+
+/*header nav .flag {*/
+/*    width: 20px;*/
+/*    height: auto;*/
+/*    margin-left: 20px;*/
+/*}*/
+
+/*header nav .profile-link {*/
+/*    font-weight: bold;*/
+/*}*/
+
+/*main {*/
+/*    padding: 20px;*/
+/*}*/
+
+.review-applications {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.review-applications h1 {
+    margin-bottom: 20px;
+}
+
+.form-status {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+/* Style the buttons that are used to open and close the accordion panel */
+.accordion {
+    background-color: #eee;
+    color: #444;
+    cursor: pointer;
+    padding: 18px;
+    width: 100%;
+    text-align: left;
+    border: none;
+    outline: none;
+    transition: 0.4s;
+}
+
+/* Add a background color to the button if it is clicked on (add the .active class with JS), and when you move the mouse over it (hover) */
+.active, .accordion:hover {
+    background-color: #ccc;
+}
+
+/* Style the accordion panel. Note: hidden by default */
+.panel {
+    padding: 0 18px;
+    background-color: white;
+    display: none;
+    overflow: hidden;
+}
+
+.form-status .filter-btn {
+    background-color: #f4f4f4;
+    padding: 5px 10px;
+    cursor: pointer;
+
+}
+.filter-btn:hover{
+    background-color: #cccccc;
+}
+
+.tax-advisor-details h2 {
+    margin-bottom: 20px;
+}
+.show-answer .item-answer {
+    display: block;
+    background: whitesmoke;
+}
+.show-answer .close {
+    display: inline;
+    margin: 1em;
+}
+.show-answer .expand {
+    display: none;
+    margin: 1em;
+}
+
+
+.faq-item {
+    width: 40vw;
+    min-width: 350px;
+    margin-top: 1rem;
+}
+.item-question {
+    background: white;
+    color: black;
+    font-size: 1rem;
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 10px;
+    width: 100%;
+}
+.question-text {
+    display: inline-block;
+}
+.arrows-container {
+    margin: 0.4rem;
+}
+.item-answer {
+    display: none;
+    color: black;
+    padding: 2rem;
+}
+.close {
+    display: none;
+}
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+}
+.form-row {
+    margin-bottom: 1.5em;
+}
+form {
+    display: flex;
+    flex-direction: column;
+}
+.accept-btn-drop{
+    background-color: black;
+    color:white
+
+}
+button {
+    padding: 0.75em 2em;
+    color: black;
+
+    border: none;
+    border-radius: 0.25em;
+    cursor: pointer;
+    font-size: 1em;
+}
+label {
+    font-weight: 500;
+    margin-bottom: 0.5em;
+    display: block;
+}
+input[type="text"] {
+    width: 100%;
+    padding: 0.4em;
+    border: 1px solid #ccc;
+    border-radius: 0.25em;
+    font-size: 1em;
+}
+
+input {
+    width: 100%;
+    padding: 0.4em;
+    margin-bottom: 1.5em;
+    border: 1px solid #ccc;
+    border-radius: 0.25em;
+    font-size: 1em;
+}
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+}
+.form-container {
+    max-width: 50em;
+    margin: 2em auto;
+    padding: 2em;
+    background-color: #fff;
+    border-radius: 0.5em;
+}
+
+.form-group.comment-group {
+    position: relative;
+}
+
+textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    resize: vertical; /* Allow vertical resizing */
+}
+.form-group.comment-group .comment-date {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 12px;
+    color: #777;
+}
+
+.accept-btn {
+    background-color: #000000;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 3px;
+}
+
+.form-list {
+    margin-top: 20px;
+}
+
+.form-item {
+    padding: 15px;
+    background-color: #fff;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    margin-bottom: 10px;
+}
+
+.form-item.complete {
+    background-color: #e0f7fa;
+    border-color: #00acc1;
+}
+
+.load-more-btn {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    background-color: #f4f4f4;
+    border: 1px solid #ccc;
+    cursor: pointer;
+    text-align: center;
+    border-radius: 3px;
+    margin-top: 20px;
+}

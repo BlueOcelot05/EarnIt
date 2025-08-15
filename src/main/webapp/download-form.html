@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form Approved</title>
+
+  <link rel="stylesheet" href="form-final.css">
+  <link rel="stylesheet" href="navbar.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body.hidden {
+      visibility: hidden;
+    }
+  </style>
+  <script src="authCheck.js" defer></script>
+  <script src="navbar.js" defer></script>
+</head>
+
+<body class="hidden">
+<div id="navbar-placeholder"></div>
+
+<div class="container">
+  <div class="main-subcontainer">
+    <div class="top-subcontainer">
+      <h1>Congratulations! Your form has been approved and is now ready to be downloaded!</h1>
+    </div>
+    <div class="download-container">
+      <h4>Download form for printing</h4>
+      <button class="download-btn" id="download-bttn" >Download Generated Form</button>
+    </div>
+    <div class="bottom-subcontainer">
+      <div class="status-container" id="copy-address-container">
+        <label for="address">After printing the form, put it in an envelope and mail it to:</label>
+        <input type="text" id="address" class="copy-address" value="Belastingdienst, Postbus 2891, 6401 DJ Heerlen" readonly>
+      </div>
+      <div class="button-container">
+        <button class="return-btn" onclick="returnToDashboard()">Return to Dashboard</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="copy-clipboard.js"></script>
+<script>
+  function returnToDashboard() {
+    window.location.href = 'dashboard.html';
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    const email = sessionStorage.getItem('logg');
+    fetch(`./api/forms/formStatus?email=${email}`)
+            .then(response => response.json())
+            .then(data => {
+              if (data.isApproved) {
+                const downloadBtn = document.getElementById('download-bttn');
+                downloadBtn.style.display = "block";
+                downloadBtn.onclick = function () {
+                  fetch(data.pdfPath)
+                          .then(response => response.blob())
+                          .then(blob => {
+                            const url = window.URL.createObjectURL(blob);
+                            const a = document.createElement('a');
+                            a.style.display = 'none';
+                            a.href = url;
+                            a.download = `form_${email}.pdf`;
+                            document.body.appendChild(a);
+                            a.click();
+                            window.URL.revokeObjectURL(url);
+                          })
+                          .catch(error => {
+                            console.error('Error fetching the PDF:', error);
+                          });
+                };
+              }
+            })
+            .catch(error => {
+              console.error('Error fetching the form status:', error);
+            });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Signatures</title>
+
+  <link rel="stylesheet" href="forms.css">
+  <link rel="stylesheet" href="navbar.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/signature_pad@4.0.0/dist/signature_pad.umd.min.js"></script> <!-- //script for signature pad -->
+  <style>
+    body.hidden {
+      visibility: hidden;
+    }
+  </style>
+  <script src="authCheck.js" defer></script>
+  <script src="navbar.js" defer></script>
+
+</head>
+
+<body class="hidden">
+<div id="navbar-placeholder"></div>
+<div class="main-cont">
+  <div class="profile-cont">
+    <div class="progress-text" id="progress-text">87% Complete</div>
+    <div class="progress-bar-container">
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
+    <h1>Signatures</h1>
+
+    <form id="form-8">
+      <div class="input-details">
+<!--        <div class="btn flex-1">-->
+<!--          <label for="initials-name-8">Initial(s) and name</label>-->
+<!--          <input type="text" id="initials-name-8" name="initials-name-8" placeholder="Enter initial(s) and name">-->
+<!--        </div>-->
+
+<!--        <div class="input-row">-->
+<!--          <div class="btn flex-3">-->
+<!--            <label for="street-name-8">Street name</label>-->
+<!--            <input type="text" id="street-name-8" name="street-name-8" placeholder="Enter street name">-->
+<!--          </div>-->
+<!--          <div class="btn flex-1">-->
+<!--            <label for="house-number-8">House number</label>-->
+<!--            <input type="text" id="house-number-8" name="house-number-8" placeholder="Enter house number">-->
+<!--          </div>-->
+<!--          <div class="btn flex-1">-->
+<!--            <label for="suffix-8">Suffix</label>-->
+<!--            <input type="text" id="suffix-8" name="suffix-8" placeholder="Enter suffix">-->
+<!--          </div>-->
+<!--        </div>-->
+
+<!--        <div class="input-row">-->
+<!--          <div class="btn flex-1">-->
+<!--            <label for="postcode-8">Postal Code</label>-->
+<!--            <input type="text" id="postcode-8" name="postcode-8" placeholder="Enter postal code">-->
+<!--          </div>-->
+<!--          <div class="btn flex-3">-->
+<!--            <label for="city-8">City</label>-->
+<!--            <input type="text" id="city-8" name="city-8" placeholder="Enter city">-->
+<!--          </div>-->
+<!--        </div>-->
+
+<!--        <div class="btn flex-1">-->
+<!--          <label for="telephone-number-8">Telephone Number</label>-->
+<!--          <input type="text" id="telephone-number-8" name="telephone-number-8" placeholder="Enter telephone number">-->
+<!--        </div>-->
+
+<!--        <div class="btn flex-1">-->
+<!--          <label for="dob-8">Date of birth</label>-->
+<!--          <input type="date" id="dob-8" name="dob-8">-->
+<!--        </div>-->
+
+        <div class="btn flex-1">
+          <label for="signature-pad">Signature</label>
+          <canvas id="signature-pad" width="400" height="200" style="border:1px solid #000;"></canvas>
+          <input type="hidden" id="signature" name="signature">
+        </div>
+
+        <div class="button-container">
+          <button type="button" id="btn-left-8" class="btn-left">Previous</button>
+          <button type="button" id="btn-right-8" class="btn-right">Continue</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const form = document.getElementById("form-8");
+    const inputs = form.querySelectorAll("input[name='signature']");
+    const progressBar = document.getElementById("progress-bar");
+    const progressText = document.getElementById("progress-text");
+
+    function updateProgress() {
+      const filledInputs = Array.from(inputs).filter(input => input.value.trim() !== "").length;
+      const totalInputs = inputs.length;
+      const progressIncrement = 12.5 / totalInputs;
+      const progressPercentage = 87 + Math.round(filledInputs * progressIncrement);
+      progressBar.style.width = progressPercentage + "%";
+      progressText.textContent = progressPercentage + "% Complete";
+    }
+
+    inputs.forEach(input => {
+      input.addEventListener("input", updateProgress);
+    });
+
+    updateProgress(); // Initialize progress on load
+
+    function getQueryParam(param) {
+      const urlParams = new URLSearchParams(window.location.search);
+      return urlParams.get(param);
+    }
+
+    const selectedLegalForm = getQueryParam('legalForm');
+
+    async function saveDetails(targetUrl, legalForm) {
+      const signatureImage = signaturePad.toDataURL();
+      if (signaturePad.isEmpty()) {
+        alert('Please provide a signature.');
+        return;
+      }
+      const logg = sessionStorage.getItem('logg');
+      const body = `${encodeURIComponent("signature")}=${encodeURIComponent(signatureImage)}&` +
+      `${encodeURIComponent("studentEmail")}=${encodeURIComponent(logg)}`;
+
+      try {
+        const response = await fetch('./api/forms/signatures', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/x-www-form-urlencoded'
+          },
+          body: body
+        });
+
+        if (response.ok) {
+          alert('Form successfully saved');
+          window.location.href = `${targetUrl}?legalForm=${encodeURIComponent(legalForm)}`;
+        } else {
+          const text = await response.text();
+          throw new Error(text);
+        }
+      } catch (error) {
+        console.error('Error:', error);
+        alert('Form submission failed: ' + error.message);
+      }
+    }
+
+    if (selectedLegalForm) {
+      document.getElementById('btn-right-8').addEventListener('click', function(event) {
+        event.preventDefault();
+        saveDetails('form-submitted.html', selectedLegalForm);
+      });
+    }
+
+      // Signature pad
+      const canvas = document.querySelector('#signature-pad');
+      const signaturePad = new SignaturePad(canvas);
+
+      const dataURL = canvas.toDataURL('image/png');
+      document.getElementById('signature').value = dataURL;
+
+      function resizeCanvas() {
+          const ratio = Math.max(window.devicePixelRatio || 1, 1);
+          canvas.width = canvas.offsetWidth * ratio;
+          canvas.height = canvas.offsetHeight * ratio;
+          canvas.getContext('2d').scale(ratio, ratio);
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      const ctx = canvas.getContext('2d');
+      let drawing = false;
+
+      function getMousePos(canvas, evt) {
+          const rect = canvas.getBoundingClientRect();
+          return {
+              x: evt.clientX - rect.left,
+              y: evt.clientY - rect.top
+          };
+      }
+
+      canvas.addEventListener('mousedown', (evt) => {
+          drawing = true;
+          const pos = getMousePos(canvas, evt);
+          ctx.moveTo(pos.x, pos.y);
+          ctx.beginPath();
+      });
+
+      canvas.addEventListener('mouseup', () => {
+          drawing = false;
+          ctx.closePath();
+      });
+
+      canvas.addEventListener('mousemove', (evt) => {
+          if (!drawing) return;
+          const pos = getMousePos(canvas, evt);
+          ctx.lineTo(pos.x, pos.y);
+          ctx.stroke();
+      });
+
+      document.getElementById('save-signature').addEventListener('click', () => {
+          const dataURL = canvas.toDataURL('image/png');
+          document.getElementById('signature').value = dataURL;
+      });
+
+  });
+  document.getElementById('btn-left-8').addEventListener('click', function() {
+    window.location.href = 'form-7.html';
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+* {
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    margin-top: 1.5em;
+    padding: 0 6%;
+    background-color: #ECECEC;
+}
+
+.main-cont {
+    display: flex;
+    border-radius: 10px;
+    height: 85vh;
+    overflow: hidden;
+}
+
+.left-cont {
+    flex: 1;
+}
+
+.left-cont img {
+    width: 105%;
+    height: 105%;
+    object-fit: contain;
+}
+
+.right-cont {
+    flex: 1;
+    padding: 2em;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    max-width: 35em;
+    min-width: 20em;
+    margin-right: 10%;
+    margin-bottom: 3%;
+}
+
+h1 {
+    font-weight: 500;
+    margin-bottom: 1.5em;
+    line-height: 0.8;
+    font-size: 2.2em;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    font-weight: 400;
+    margin-bottom: 0.5em;
+    color: #747474;
+}
+
+input {
+    margin-bottom: 1em;
+    padding: 1em 0.75em;
+    font-size: 1em;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+}
+
+input::placeholder {
+    color: #aaa;
+}
+
+.login-row {
+    display: flex;
+    align-items: center;
+}
+
+.btn {
+    display: flex;
+    flex-direction: column;
+}
+
+.input-details {
+    display: flex;
+    gap: 0.5em;
+    flex-direction: column;
+}
+
+.login-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+    padding: 1em 0.75em;
+    font-size: 1em;
+    font-weight: 500;
+    background-color: black;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-top: 1.5em
+}
+
+.regular-login {
+    display: flex;
+    color: #747474;
+    margin-top: 2.5em;
+}
+
+.regular-login a {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    color: #747474;
+    text-decoration: none;
+    margin-left: 1em;
+}
+
+.arrow-icon-gray {
+    height: 0.8em;
+}
+
+.arrow-icon-white {
+    height: 1em;
+}
+
+.captcha-container {
+    display: flex;
+    align-items: center;
+}
+
+.agreement {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin-top: 1em;
+}
+
+.agreement input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 1em;
+    height: 1em;
+    display: inline-block;
+    /*flex-shrink: 1;*/
+    border: 1px solid #ccc;
+    border-radius: 0.25em;
+    margin-right: 1em;
+    outline: none;
+    cursor: pointer;
+    position: relative;
+    padding: 0.6em 0.6em;
+    background-color: white;
+}
+
+.agreement input[type="checkbox"]:checked {
+    background-color: black;
+    border-color: black;
+}
+
+.agreement input[type="checkbox"]:checked::before {
+    content: "";
+    position: absolute;
+    top: 0.05em;
+    left: 0.35em;
+    width: 0.3em;
+    height: 0.6em;
+    border: solid white;
+    border-width: 0 0.2em 0.2em 0;
+    transform: rotate(45deg);
+}
+
+.agreement .terms-label {
+    flex-grow: 1;
+    font-size: 1em;
+    line-height: 1.5;
+    color: #747474;
+}
+
+.agreement .terms-label a {
+    color: #000;
+    text-decoration: underline;
+}

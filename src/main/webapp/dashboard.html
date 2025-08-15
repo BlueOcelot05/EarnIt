@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Income Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="navbar.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+    <style>
+        body.hidden {
+            visibility: hidden;
+        }
+    </style>
+    <script src="authCheck.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="navbar.js" defer></script>
+    <script src="tax-filings.js"  defer></script>
+</head>
+<body class="hidden">
+<div id="navbar-placeholder"></div>
+<div class="dashboard-container">
+
+    <div class="left-column">
+        <div class="income-overview">
+
+            <div class="chart-text">
+                <div class="income-overview">
+                    <h3 class="light-text">Yearly Income overview</h3>
+                    <div class="income-amount" id="yearly-income">€0</div>
+                </div>
+
+                <div class="income-percentage" id="yearly-percentage">
+<!--                    <img src="images/arrow-up.svg" alt="Arrow" class="percentage-arrow-large">-->
+                </div>
+            </div>
+
+            <div class="income-bar-chart" id="incomeBarChart">
+                <canvas id="incomeCanvas" width="1200" height="500"></canvas>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="right-column">
+        <div class="top-section">
+
+            <div class="top-left">
+                <h3 class="light-text">Quarter Earnings</h3>
+                <h3 class="amount" id="quarterly-income">€0</h3>
+
+                <div class="income-percentage" id="quarterly-percentage">
+                    <img src="images/arrow-up.svg" alt="Arrow" class="percentage-arrow">
+                </div>
+            </div>
+
+            <div class="top-right">
+                <div class="tax-date-block">
+                    <h3 class="light-text">VAT to be filed by</h3>
+                    <h3 class="taxes-date">2024-09-30</h3>
+                </div>
+                <div class="amount" id="taxes-due">€0</div>
+                <button onclick="scrollToIncomeInput();" class="file-taxes-button">View and File Taxes</button>
+            </div>
+        </div>
+
+        <div class="bottom-section">
+            <div class="notifications-header">
+                <div class="header-left">
+                    <h3 class="recent-notifications">Recent notifications</h3>
+                    <span class="notifications-indicator" id="dashboard-notification-count">0</span>
+                </div>
+                <a href="notifications.html" class="view-all-notifications">
+                    View all Notifications
+                    <img src="images/arrow_right.svg" alt="Arrow" class="arrow-right">
+                </a>
+            </div>
+            <div class="notifications-container"></div>
+        </div>
+    </div>
+</div>
+
+<div class="main-cont" id="income-input-cont">
+    <div class="income-input-cont">
+        <h1>Input income to track earnings and taxes</h1>
+        <form class="income-form" id="income-form" onsubmit="return income(event)">
+            <div class="fields-left">
+                <div class="input-details-row">
+                    <div class="input-box">
+                        <label for="total-earnings">Enter Total Earnings</label>
+                        <input type="text" id="total-earnings" name="total-earnings"
+                               placeholder="Enter Total Earnings">
+                    </div>
+                    <div class="input-box">
+                        <label for="date-earnings">Enter Date of Earnings</label>
+                        <input type="date" id="date-earnings" name="date-earnings"
+                               placeholder="Enter Date of Earnings">
+                    </div>
+                </div>
+                <div class="output-details-row">
+                    <div class="output-line">
+                        <label for="earnings-after-tax">Earnings (After tax)</label>
+                        <input type="text" id="earnings-after-tax" name="earnings-after-tax"
+                               readonly>
+                    </div>
+                    <div class="output-line">
+                        <label for="vat">VAT (21%)</label>
+                        <input type="text" id="vat" name="vat" readonly>
+                    </div>
+                </div>
+            </div>
+            <div class="section-right">
+                <button type="button" class="submit-btn" id="submit-btn">
+                    Add to Earnings
+                    <img src="images/arrow_right-white.svg" alt="Arrow" class="arrow-icon-white">
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <div class="income-input-cont">
+        <h1>Input expense for write-off</h1>
+        <form class="income-form" id="expense-form" onsubmit="return writeoff(event)">
+            <div class="fields-left">
+                <div class="input-details-row">
+                    <div class="input-box">
+                        <label for="item-name">Enter the name of the item</label>
+                        <input type="text" id="item-name" name="item-name"
+                               placeholder="Enter the name of the item">
+                    </div>
+                    <div class="input-box">
+                        <label for="date-expense">Enter Date of the Expense</label>
+                        <input type="date" id="date-expense" name="date-expense"
+                               placeholder="Enter Date of the Expense">
+                    </div>
+                </div>
+                <div class="output-details-row">
+                    <div class="input-box">
+                        <label for="expense-vat">Enter VAT (21% of the expense)</label>
+                        <input type="text" id="expense-vat" name="expense-vat"
+                               placeholder="Enter VAT (21% of the expense)">
+                    </div>
+                    <div class="output-line">
+                        <label for="display-expense-vat">VAT (21%)</label>
+                        <input type="text" id="display-expense-vat" name="display-expense-vat"
+                               readonly>
+                    </div>
+                </div>
+            </div>
+            <div class="section-right">
+                <button type="button" class="submit-btn" id="expense-submit-btn">
+                    Add to Expenses
+                    <img src="images/arrow_right-white.svg" alt="Arrow" class="arrow-icon-white">
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <div class="tax-filings-history" id="filings-history-cont">
+        <div class="filings-header">
+            <h1>Tax Filings History</h1>
+        </div>
+        <div id="dynamic-box-container" class="dynamic-box-container"></div>
+    </div>
+</div>
+<script src="dashboard.js" defer></script>
+</body>
+</html>

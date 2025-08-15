@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company History Form</title>
+
+    <link rel="stylesheet" href="walkthrough.css">
+    <link rel="stylesheet" href="navbar.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+    <style>
+        body.hidden {
+            visibility: hidden;
+        }
+    </style>
+    <script src="authCheck.js" defer></script>
+    <script src="navbar.js" defer></script>
+    <script src="walkthrough.js" defer></script>
+</head>
+
+<body class="hidden">
+<div id="navbar-placeholder"></div>
+
+<div class="center-container">
+    <main class="main-container">
+        <div class="left-block">
+            <header>
+                <h1>File taxes in belastingdienst:</h1>
+                <p>The sections that have to be filled in are: ‘Rubriek 1’ and ‘Rubriek 5’. Leave
+                    the other sections empty.</p>
+            </header>
+            <img src="images/tax_1.png" alt="Tax filing illustration" class="main-image">
+            <p class="section-text">1a. In left column fill in the amount of money you received
+                without vat:</p>
+
+            <div class="input-details">
+                <label for="total-earnings" class="button-label">Copy Total Earnings</label>
+                <div class="button-container">
+                    <input type="text" id="total-earnings" class="copy-field" readonly>
+                    <button class="copy-button">Copy</button>
+                </div>
+            </div>
+
+            <p class="section-text">1a. In the Right column fill in the amount of VAT you
+                received.</p>
+
+            <div class="input-details">
+                <label for="vat-amount" class="button-label">VAT (21%)</label>
+                <div class="button-container">
+                    <input type="text" id="vat-amount" class="copy-field" readonly>
+                    <button class="copy-vat-button">Copy</button>
+                </div>
+            </div>
+
+            <p class="spaced-text">Skip the rest of Rubriek 1</p>
+        </div>
+
+        <div class="right-block">
+            <img src="images/arrow-1.png" alt="Arrow illustration" class="overlapping-image">
+        </div>
+    </main>
+
+    <!-- New Section -->
+    <section class="new-section-container">
+        <div class="left-block">
+            <img src="images/arrow-2.png" alt="Arrow illustration" class="new-overlapping-image">
+        </div>
+
+        <div class="right-block">
+            <img src="images/tax_2.png" alt="Another illustration" class="another-image">
+            <p class="section-text">5a. will contain the same number as you filled in in 1a (right
+                column)</p>
+            <p class="section-text spaced-text limited-width-text">5b. If you bought something for
+                your company like a new camera, then fill in the VAT (21%) of the camera in 5b. (For
+                example, 1000 euro camera has a VAT of 210 euros. This means you fill in 5b 210
+                euros.)</p>
+        </div>
+    </section>
+
+    <!-- Final Section -->
+    <section class="final-section-container">
+        <div class="left-block">
+            <h1>Congratulations. You have successfully filed your taxes! You will no longer receive
+                reminders for this quarter’s filing</h1>
+        </div>
+        <div class="right-block">
+            <button class="tax-history-button" onclick="return goback(event)">Tax Filings History</button>
+        </div>
+    </section>
+</div>
+
+<script src="clipboard-walkthrough.js"></script>
+<script>
+
+
+    async function goback(event){
+        event.preventDefault();
+        window.location.href="dashboard.html"
+    }
+    function getUrlParameter(name) {
+        name = name.replace(/[\[\]]/g, '\\$&');
+        const regex = new RegExp('[?&]' + name + '(=([^&#]*)|&|#|$)');
+        const results = regex.exec(window.location.href);
+        if (!results) return null;
+        if (!results[2]) return '';
+        return decodeURIComponent(results[2].replace(/\+/g, ' '));
+    }
+
+    document.addEventListener("DOMContentLoaded", async function () {
+        const year = getUrlParameter('year');
+        const quarter = getUrlParameter('quarter');
+        const logger = sessionStorage.getItem("logg")
+        console.log(year)
+        console.log(quarter)
+        const taxid = "Q" + quarter + "-" + year
+
+        if (logger) {
+            try {
+                const response = await fetch('./api/walkthrough/totalmoney', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded'
+                    },
+                    body: `email=${encodeURIComponent(logger)}&taxId=${encodeURIComponent(taxid)}`
+                });
+                console.log('Response status:', response.status);
+
+                if (response.ok) {
+                    const data = await response.json();
+                    console.log('Total money', data);
+                    document.getElementById('total-earnings').value = data; // Assuming 'totalMoney' is the key in your API response
+
+                } else {
+                    console.error('failed to fetch earnings');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+            }
+            try {
+                const response = await fetch('./api/walkthrough/taxdue', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded'
+                    },
+                    body: `email=${encodeURIComponent(logger)}&taxId=${encodeURIComponent(taxid)}`
+                });
+                console.log('Response status:', response.status);
+
+                if (response.ok) {
+                    const data = await response.json();
+                    console.log('TaxDue:', data);
+                    document.getElementById('vat-amount').value = data;
+
+                } else {
+                    console.error('Failed to fetch taxdue');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+            }
+
+
+        }
+    });
+
+</script>
+</body>
